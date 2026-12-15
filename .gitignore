@@ -1,0 +1,20 @@
+# the built binary
+/dole-osh-compliance-pack-ra-11058
+/dole-osh-compliance-pack-ra-11058.exe
+
+# the records — accident reports, medical surveillance and worker training
+# records are sensitive personal data. Never commit them.
+*-data.json
+*-data.json.tmp-*
+*.csv
+osh-program.txt
+
+# this tool's scratch directory
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

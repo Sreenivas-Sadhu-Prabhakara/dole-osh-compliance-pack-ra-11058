@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>DOLE OSH Compliance Pack (RA 11058 / DO 198-18) · Open MSME</title>
+<meta name="description" content="A free, offline single-binary pack for small Philippine manufacturers and fabrication shops under RA 11058 and DOLE DO 198-18: the requirement set from your own thresholds, training certificate expiry, the hazard and risk register, an append-only accident and committee ledger, reporting deadlines, and a structured OSH programme template. It states no figure from the standards — you supply every one and the tool stamps DRAFT until you confirm it.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> OSH Compliance Pack <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Manufacturing &amp; fabrication · Philippines</p>
+    <h1>DOLE OSH compliance pack for a small Philippine shop</h1>
+    <p class="lede">RA 11058 and DO 198-18 scale what a workplace must have by its worker count and risk classification. This pack does the arithmetic once you have typed those numbers in from your own copy of the standards — and refuses, by design, to guess a single one of them for you.</p>
+    <div class="who">
+      <span class="pill">Small manufacturers, fabrication and machine shops</span>
+      <span class="pill reg">RA 11058 · DOLE DO 198-18</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>The thing to understand first</h2>
+
+    <p><strong>This tool states no figure from the standards.</strong> Republic Act No. 11058 and DOLE Department Order No. 198, Series of 2018 are real instruments and this tool names them throughout. What it does not do is print their numbers. Not a worker-count threshold. Not a training-hour figure. Not a reporting window. Not a penalty amount, not a per-day fine, not a section or rule number.</p>
+
+    <p>Every figure ships <strong>blank and unconfirmed</strong>. You open your own copy, read the number off it, type it in, and record where you read it. Until you confirm it, everything derived from it is stamped <strong>DRAFT</strong> and names the figure it is waiting on.</p>
+
+    <p>That is not a gap in the tool. It is the tool. A shop that believes it is compliant when it is not has two problems — a legal exposure, and real workers who are not protected — and the fastest route to that belief is a confident-looking requirement list built from a number nobody checked. Secondary sources get these figures wrong often enough that printing one here would be worse than printing nothing. So the tool prints nothing, and says so loudly, and keeps saying so until the operator has done the reading.</p>
+
+    <p>What it <em>does</em> is the part that is genuinely hard and genuinely transferable: the arithmetic, the three-way bookkeeping, and the refusal to let an empty record read as a clean one.</p>
+
+    <h2>What it does</h2>
+
+    <h3>It works out the requirement set from your own thresholds — and names the one you are sitting under</h3>
+    <p>You enter the requirement table from your own copy: one row per worker-count range per risk classification, each row carrying how many safety officers, how many first-aiders, how many committee members and which training tier. The tool matches your shop to a row, compares it against what is on your register, and says what is short.</p>
+    <p>Then it says the thing a list of requirements cannot. Not <em>"you need one safety officer"</em> but <em>"the next row up in your table starts at 10 workers; you are 1 worker inside the current row's ceiling of 9, and at 10 the set becomes 2 safety officers, 2 first-aiders and 4 committee members."</em> There is a what-if for the same question before you take somebody on, which itemises exactly what changes and names the boundary in your own table that does it.</p>
+    <p>While the table is empty the answer is: <strong>"NO REQUIREMENT TABLE RECORDED. This tool cannot tell you how many safety officers, first-aiders or committee members are required of a shop with 12 workers at medium risk. THAT IS THIS TOOL BEING EMPTY, NOT YOU BEING COMPLIANT."</strong> It will not fill the table in and it will not treat a gap in it as an absence of requirements.</p>
+
+    <h3>It tracks training with certificate expiry, and tells the three states apart</h3>
+    <p>Each certificate carries the hours printed on it, the provider, and its own expiry. The board pairs every active worker against every tier your table names and reports one of three things — never two of them rounded into one:</p>
+    <ul>
+      <li><strong>recorded</strong> — a certificate is on file, with its own state;</li>
+      <li><strong>not recorded</strong> — no certificate on file. <em>A gap in the records. Not a finding that the worker is untrained, and not a finding that the training was not needed;</em></li>
+      <li><strong>not applicable</strong> — somebody recorded that the tier does not apply to this worker, and said why. An unexplained exemption is refused outright.</li>
+    </ul>
+    <p>The dates are the useful mechanics and they are done carefully. An expired certificate reads <strong>"EXPIRED on 2026-02-17, 12 days ago"</strong> — it carries no days-left figure at all, because "expired" rendered as "0 days left" is the kind of reassuring nonsense this catalogue exists to avoid. A certificate is valid through the whole of its expiry date, so the expiry day itself reads nought days left and is not yet expired; the day after, it is. A certificate whose expiry nobody typed in is <strong>"expiry not recorded"</strong> — the tool says it cannot tell whether that certificate is current, which is a different claim from one deliberately recorded as carrying no expiry, with a reason.</p>
+
+    <h3>It keeps the hazard register honestly, which mostly means refusing to look tidy</h3>
+    <p>An empty hazard register is the single most dangerous screen a tool like this could draw, because the obvious way to draw it — a green panel reading <em>no risks</em> — is a lie in the shape of a reassurance. Here it reads:</p>
+    <pre>NO RISK ASSESSMENT RECORDED
+
+The hazard and risk register is empty. This tool holds no assessment for this
+workplace. THAT IS NOT A FINDING THAT THERE ARE NO RISKS — it is the absence of
+an assessment.</pre>
+    <p>A hazard written down with no likelihood, severity or date is <strong>"written down, NOT ASSESSED"</strong> and carries no score; writing a hazard down is not assessing it, and the unassessed rows sort <em>above</em> the worst score on the board. A finding that an area was looked at and nothing was found is a positive claim with a date and a named person against it, recorded separately — and it is the only way "nothing found" appears anywhere in this tool.</p>
+    <p>The board also surfaces two things that make a good register go stale quietly: <strong>workers who started after the last assessment on file</strong>, who were not in the workplace that assessment looked at, and <strong>areas named somewhere in the tool that carry neither an assessment nor a nothing-found finding</strong>.</p>
+
+    <h3>Accidents and committee minutes go into an append-only ledger</h3>
+    <p>An accident report and a set of committee minutes are legally significant records. Somebody may read them years later to work out what the shop knew and when it knew it, and a record that can be quietly edited afterwards answers that question wrongly.</p>
+    <p>So: <strong>no edit path, no delete path, no back-dating.</strong> A correction is a <em>new entry</em> that names the one it supersedes and says why — a reason is required, because it is the only account anyone will have of why the record changed — and both entries stay in the ledger forever, the superseded one visibly struck through with the correction against it. Two dates are kept strictly apart and labelled as what they are: the <strong>recorded</strong> time, taken from the machine's clock when the entry was written and never from anything a caller sends, and the <strong>event</strong> date — what you say happened, which may be in the past and may not be in the future. Every current view is replayed from the entries; nothing stores a mutable current state that could drift from them.</p>
+
+    <h3>It works out the deadlines, and is loud about the ones it cannot</h3>
+    <p>The Work Accident/Illness Report deadline comes from two parameters, both yours: how many days the window runs for, and whether it counts from the day the accident happened or from the end of the month it happened in. A window of the same length gives a different deadline under the two, which is exactly why the tool asks instead of assuming. With either figure missing:</p>
+    <pre>Accident INC-2026-01 on 2026-02-10: THE FILING DEADLINE CANNOT BE WORKED OUT,
+because Window to file a Work Accident/Illness Report (WAIR) is not recorded in
+this tool. This is not a finding that no report is due.</pre>
+    <p>Every alert names the parameter its deadline came from and whether that parameter has been confirmed — <em>"30 days from 2026-02-10 (the day the accident or illness happened), which you recorded as confirmed against your own copy of the standard"</em>, or the same sentence ending <em>"NOT CONFIRMED against the standard, so this deadline is DRAFT"</em>. Rows the tool cannot answer sort to the <strong>top</strong> of the board, ahead of the overdue ones, because an unanswerable row is the state an operator is most likely to read as fine.</p>
+    <p>The same shape covers the annual medical and exposure report, the committee meeting interval and worker medical examinations. A period with no committee meeting recorded reads <em>"NO COMMITTEE MEETING RECORDED AT ALL. That is an empty register, not a finding that no meeting was required or that none was held."</em></p>
+
+    <h2>The OSH programme: a template you complete, not a document the tool writes</h2>
+
+    <p>RA 11058 and DO 198-18 require a written OSH programme and they specify what it has to contain. <strong>This tool does not hold that list, and it will not guess at it.</strong></p>
+
+    <p>It would be easy to generate something that looked right. Headings, the shop's name at the top, a tidy completion bar. And it would be missing whatever the standard requires that the tool never thought of — found at an inspection, by which time the shop has been operating for a year in the belief that it had a programme. That is a worse outcome than a blank page, because a blank page is honest about what it is.</p>
+
+    <p>So what the tool ships is a <strong>structured template the shop completes</strong>:</p>
+    <ul>
+      <li>The eleven section headings are <strong>this tool's own working outline</strong>, marked UNVERIFIED, and are explicitly <em>not</em> taken from the standard's list of required contents.</li>
+      <li>Each section is marked <strong>SOURCED</strong> only once you have written it <em>and</em> recorded which provision you checked it against. A written section nobody has checked renders UNVERIFIED on the screen and in the document. It cannot be marked sourced while it is empty — there would be nothing there to have been checked.</li>
+      <li>A section recorded as <strong>not applicable</strong> needs a reason. A section the tool shipped cannot be deleted; it is excluded with a reason instead, so the roll-up shows an exclusion rather than a hole.</li>
+      <li>You add whatever your own copy requires that the outline is missing. That is the point of the exercise, and the tool says so on the screen where you do it.</li>
+    </ul>
+
+    <p>Every rendered copy opens with this, before anything else, so a printed document cannot be mistaken for a form on its way to an inspection:</p>
+
+    <pre>THIS IS NOT A DOLE-PRESCRIBED FORM.
+This is a working template belonging to this tool. The section headings below are this
+tool's own outline for a safety and health programme. They are NOT the list of required
+contents from Republic Act No. 11058 … or DOLE Department Order No. 198, Series of 2018,
+because this tool does not hold that list and will not guess at it.
+
+Before you rely on this document, at an inspection or anywhere else: open your own copy of
+RA 11058 and DO 198-18, read what the programme is required to contain, add every section
+this outline is missing, and mark each section SOURCED against the provision you read it in.
+A section still marked UNVERIFIED has been checked against nothing.</pre>
+
+    <p>The layout lives in exactly one file, <code>internal/osh/program.go</code>. There is no second renderer and no "official" variant. Even a fully completed template says plainly that completion is this tool's own test and <strong>not</strong> a finding that the programme satisfies the standard.</p>
+
+    <h2>Who it's for</h2>
+    <p>Philippine MSME manufacturers, fabrication shops, machine shops and small plants that have to meet DOLE occupational safety and health standards and have no safety department — the shops where the person responsible for OSH is also the person running the floor, and where the requirements are usually learned at an inspection or after an accident.</p>
+
+    <h2>The named rules, and what the tool does with each</h2>
+
+    <h3>Republic Act No. 11058</h3>
+    <p>An Act Strengthening Compliance with Occupational Safety and Health Standards. Named throughout. Its structure is what the tool tracks: a trained safety officer, an OSH committee with minuted meetings, a written company OSH programme, mandatory training, periodic hazard identification and risk assessment, and the mandated reports. The tool states <strong>no section number, no penalty amount and no per-day fine</strong>.</p>
+
+    <h3>DOLE Department Order No. 198, Series of 2018</h3>
+    <p>The implementing rules and regulations of RA 11058. Named throughout. The requirement table, the training tiers and the reporting windows are the shapes it sets; the <em>figures</em> are yours, read off your own copy. The tool states <strong>no rule number, no threshold, no training-hour figure and no reporting deadline</strong>.</p>
+
+    <h3>Risk classification</h3>
+    <p><strong>Low, medium and high</strong> are the three classifications the standards work in, and the tool keys the requirement table off yours. Which activities fall into which class is the standards' own list, and <strong>this tool does not reproduce it and does not guess at it</strong>. You classify your own establishment from your own copy and record where you read it. Change the classification in the tool and it is recorded as unconfirmed again — a classification confirmed against one class says nothing about another.</p>
+
+    <h3>The mandated reports</h3>
+    <p>The <strong>Work Accident/Illness Report</strong> and the <strong>annual medical and exposure report</strong> are both named, and both have their deadlines computed from windows you recorded. The tool invents <strong>no window length, no starting day, no due date and no form layout</strong>. It does not file anything, and there is no connection to any DOLE system.</p>
+
+    <p>Every figure the tool uses lives in <strong>one file</strong> — <code>internal/osh/params.go</code> — each with its own source note and its own confirmation. There is no second copy anywhere, including in the interface: the sentences an alert prints about its own figures are composed in Go and sent out with the answer, so there is no copy of the DRAFT rule in JavaScript to drift out of step with the one that is tested.</p>
+
+    <h2>A worked example</h2>
+
+    <p>A fabrication shop in Cavite. Twelve people on the floor, one more starting next month. The owner has never seen DO 198-18 and has heard two different numbers for how many safety officers he needs.</p>
+
+    <p><strong>Day one.</strong> He opens the tool and every screen tells him the same thing: it cannot say what is required of him, because no threshold has been recorded. The DRAFT banner lists ten figures by name. This is the intended experience. He prints the list and takes it to the DOLE regional office.</p>
+
+    <p><strong>Day three.</strong> He has a copy of DO 198-18. He types the requirement table in — two rows for medium risk, 1–9 and 10–50 — records where he read it, and ticks the confirmation box. He classifies the shop as medium risk, records the provision he read that in, and confirms it. He enters the training-hour figures, the certificate validity, the WAIR window and which day it counts from, the committee interval, the risk-assessment interval and the annual report date. Each one carries his own note of where it came from.</p>
+
+    <p><strong>What the tool now tells him.</strong> With twelve workers at medium risk he falls in the second row: two safety officers, two first-aiders, four committee members. He has one of each and two committee seats filled. <em>Short by one safety officer, one first-aider and two committee members.</em> No DRAFT stamp, because every figure behind it is his and confirmed.</p>
+
+    <p><strong>What he would not have found out otherwise.</strong> His welder's training certificate expired four months ago — the board says <em>EXPIRED on 2026-02-17, 128 days ago</em>, not "due for renewal". Two of his twelve started after the only risk assessment on file, so that assessment never looked at them. One worker has no training record at all for the required tier, and the tool is careful to say that this is a gap in his records and not a finding that the man is untrained — a distinction that matters when he goes to ask. The hazard register has four rows and three of them are written down with no assessment against them. And the accident from February has no report recorded as filed, with the deadline computed from the window he entered, eleven days past.</p>
+
+    <p><strong>Next month, when the thirteenth person starts.</strong> Nothing changes: 13 is still inside the 10–50 row, and the what-if says so before he worries about it. At 51 it would change, and the tool names the boundary.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre># build it once, then run the binary anywhere
+go build -o dole-osh-compliance-pack-ra-11058 .
+./dole-osh-compliance-pack-ra-11058
+
+# or run it straight from the source directory
+go run .
+
+# choose a different port or data file
+./dole-osh-compliance-pack-ra-11058 -addr 127.0.0.1:20606 -data ~/osh-records.json
+
+# the checks
+gofmt -l .      # must print nothing
+go vet ./...
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:20606/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+    <p>Start on the <strong>Figures and thresholds</strong> screen with your own copy of the standards open beside you. Until you have done that, the tool will keep telling you it cannot say what is required of you, and that is not a bug to work around.</p>
+
+    <h2>Where your records live, and who can read them</h2>
+    <p>The data file holds <strong>sensitive personal data about identified people</strong>: employment records, training records, medical examination dates and accident records.</p>
+    <p>It is one JSON file at the path given by <code>-data</code>, printed when the tool starts and shown in the interface. It is written <strong>owner-readable only</strong> (mode <code>0600</code>) and written atomically — to a temporary file in the same directory, then renamed into place — so an interrupted write cannot corrupt what you already had. That matters more here than in most tools, because the accident ledger is append-only and a torn write would be the one way to lose an entry.</p>
+    <p><strong>Exactly who can read it:</strong> any process running as the operating-system user account that runs this tool, plus any administrator or <code>root</code> on the machine, plus anyone with physical access to an unencrypted disk or to your backups of that file. That is the whole of the access control. The tool has no accounts, no passwords and no per-user permissions, and it does not pretend to. If more than one person uses the machine under one account, they can all read it — put it on an account only the people who should see worker medical and accident records can log into.</p>
+    <p><strong>No worker identifier appears in any filename.</strong> Exports are named for what they are — <code>osh-training.csv</code>, <code>osh-hazards.csv</code>, <code>osh-accidents.csv</code>, <code>osh-meetings.csv</code>, <code>osh-parameters.csv</code> — and the programme is <code>osh-programme-template.txt</code>. A filename travels through directory listings, email subjects and backup indexes where nobody expects to find an identifier. Inside the files, the <strong>worker code</strong> — your own payroll reference, never a government number — is the only identifier, and worker names never leave the tool.</p>
+    <p>Nothing else leaves your machine. The interface is embedded in the binary, the tool binds to loopback, and it makes <strong>no outbound network call of any kind</strong> — no account, no telemetry, no analytics, no update check, no third-party script or font, and no connection to any DOLE system. No certificate, medical report or minute is uploaded or stored: records carry a <em>reference</em> to where the paper is kept, in your own words.</p>
+
+    <h2>What it does not do</h2>
+    <ul>
+      <li><strong>It does not tell you what RA 11058 or DO 198-18 require.</strong> It does arithmetic on figures you supplied. Nothing in it is a statement of what the standards say.</li>
+      <li><strong>It does not make anyone compliant, certified or eligible</strong>, and it cannot. No output is a finding of compliance, and the tool says so on every screen that could be mistaken for one.</li>
+      <li><strong>It states no penalty.</strong> Not an amount, not a per-day figure, not a range.</li>
+      <li><strong>It is not legal advice</strong> and has not been settled by anyone qualified to give it.</li>
+      <li><strong>It generates no official form.</strong> The programme output is this tool's own working template and says so on its face.</li>
+      <li><strong>It does not classify your establishment</strong> and holds no list of which activities fall in which risk class.</li>
+      <li><strong>It does not file anything</strong> and has no connection to DOLE.</li>
+      <li><strong>It does not check a training provider's accreditation</strong> — that is a fact about the provider this tool cannot verify.</li>
+      <li><strong>It knows only what you typed in.</strong> A worker you did not add, a hazard you did not record and an accident you did not enter cannot appear, and the tool says this rather than presenting an empty screen as a clean one.</li>
+    </ul>
+
+    <h2>A related compliance tool</h2>
+    <p>A sibling Open MSME tool covers the same shape of problem in a different country under a different Act — committee composition, statutory clocks and records an employer has to be able to produce:</p>
+    <pre>PoSH Act Compliance Box — the Internal Committee of a small Indian employer
+under the Sexual Harassment of Women at Workplace (Prevention, Prohibition and
+Redressal) Act, 2013
+  https://sreenivas-sadhu-prabhakara.github.io/posh-act-compliance-box/</pre>
+    <p>India, workplace harassment. There is no overlap in subject matter with this pack and neither tool reimplements the other. If you run a business in both countries, you need both and they do not talk to each other.</p>
+
+    <h2>Source</h2>
+    <p>MIT licensed, on GitHub: <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/dole-osh-compliance-pack-ra-11058">Sreenivas-Sadhu-Prabhakara/dole-osh-compliance-pack-ra-11058</a>. Go 1.25, standard library only, no dependencies. The domain logic is in <code>internal/osh/</code> with tests beside it; every figure is in <code>internal/osh/params.go</code> and the programme layout is in <code>internal/osh/program.go</code>.</p>
+
+  </div>
+
+  <footer class="foot">
+    <p>Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a> — free, open-source tools for micro and small businesses in India and the Philippines. No accounts, no subscriptions, no data leaving your machine.</p>
+    <p>This page describes a tool. It is not legal advice, it is not a DOLE publication, and nothing on it states what RA 11058 or DO 198-18 require. Read the standards.</p>
+  </footer>
+
+</main>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

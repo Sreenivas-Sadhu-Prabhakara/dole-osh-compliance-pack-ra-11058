@@ -1,0 +1,132 @@
+/* DOLE OSH Compliance Pack — the few components the shared kit does not carry:
+   the DRAFT banner, the three-state chips, the roll-up strip and the section
+   editor. Everything is built from the kit's own tokens so light and dark both
+   work without a second set of colours. */
+
+.tabs { margin: 18px 0; flex-wrap: wrap; }
+.panel { margin-bottom: 22px; }
+.panel h3.sub { margin: 26px 0 8px; font-size: .98rem; }
+.panel p.hint { font-size: .85rem; color: var(--ink-3); max-width: 78ch; margin: 0 0 12px; }
+
+.flash { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+
+.empty { font-size: .9rem; color: var(--ink-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+
+/* The data-file path has no spaces in it, so left alone it widens the page on a
+   phone. Truncate it in the bar and let it break in the footer. */
+.topbar #data-file { max-width: 34vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.foot #data-file-foot { overflow-wrap: anywhere; }
+@media (max-width: 720px) { .topbar #data-file { display: none; } }
+
+/* the DRAFT banner that sits above everything while a figure is unconfirmed */
+.draftbar { border: 1px solid var(--warn); border-left: 4px solid var(--warn); border-radius: var(--radius);
+  background: var(--surface-2); padding: 14px 16px; margin: 18px 0 0; }
+.draftbar .d-head { margin: 0 0 8px; font-weight: 800; color: var(--warn); font-size: .95rem;
+  text-transform: uppercase; letter-spacing: .04em; }
+.draftbar .d-list { margin: 0; padding-left: 18px; font-size: .88rem; color: var(--ink-2); }
+.draftbar .d-list li { margin: 4px 0; }
+.draftbar .d-foot { margin: 10px 0 0; font-size: .8rem; color: var(--ink-3); }
+
+.siteline { display: grid; grid-template-columns: 190px 1fr; gap: 14px; align-items: end; margin: 22px 0 0; }
+.siteline .field { margin: 0; }
+.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 720px) { .row3, .siteline { grid-template-columns: 1fr; } }
+
+label.check { display: block; font-size: .85rem; color: var(--ink-2); font-weight: 500; margin: 6px 0; }
+label.check input { margin-right: 6px; }
+
+/* the verdict / headline panels */
+.verdict { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin: 0 0 16px;
+  background: var(--surface-2); }
+.verdict .k { margin: 0 0 4px; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); }
+.verdict .v { margin: 0; font-size: 1.02rem; font-weight: 700; line-height: 1.45; }
+.verdict .sub { margin: 8px 0 0; font-size: .86rem; color: var(--ink-2); }
+.verdict.unknown { border-left: 4px solid var(--warn); }
+.verdict.unknown .v { color: var(--warn); }
+.verdict.bad { border-left: 4px solid var(--bad); }
+.verdict.bad .v { color: var(--bad); }
+.verdict.ok { border-left: 4px solid var(--ok); }
+.verdict.draft { border-left: 4px solid var(--warn); }
+
+.reasons { margin: 0 0 14px; padding-left: 18px; font-size: .88rem; color: var(--ink-2); }
+.reasons li { margin: 5px 0; line-height: 1.5; }
+.reasons.basis li { font-size: .82rem; color: var(--ink-3); font-family: var(--mono); }
+
+/* the three-state roll-up strip */
+.rollups { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 0 0 16px; }
+.rollups .r { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); padding: 12px 14px; }
+.rollups .r h4 { margin: 0 0 8px; font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); }
+.rollups .r .nums { display: flex; gap: 12px; margin: 0 0 8px; }
+.rollups .r .nums span { font-size: .74rem; color: var(--ink-3); }
+.rollups .r .nums b { display: block; font-size: 1.35rem; font-variant-numeric: tabular-nums; color: var(--ink); letter-spacing: -.02em; }
+.rollups .r .nums .gap b { color: var(--warn); }
+.rollups .r p { margin: 0; font-size: .8rem; color: var(--ink-2); line-height: 1.5; }
+
+.counts { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 16px; }
+.counts .c { flex: 1 1 110px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface-2); padding: 10px 12px; }
+.counts .c .n { font-size: 1.45rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.counts .c .l { font-size: .7rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.counts .c.warn { border-left: 3px solid var(--warn); } .counts .c.warn .n { color: var(--warn); }
+.counts .c.bad { border-left: 3px solid var(--bad); } .counts .c.bad .n { color: var(--bad); }
+.counts .c.ok { border-left: 3px solid var(--ok); } .counts .c.ok .n { color: var(--ok); }
+.counts .c.grey { border-left: 3px solid var(--line-2); }
+
+/* tables */
+.tablewrap { overflow-x: auto; margin: 0 0 12px; }
+table.breakdown { width: 100%; border-collapse: collapse; font-size: .85rem; }
+table.breakdown th { text-align: left; font-size: .7rem; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--ink-3); border-bottom: 1px solid var(--line); padding: 7px 8px; white-space: nowrap; }
+table.breakdown td { border-bottom: 1px solid var(--line); padding: 7px 8px; vertical-align: top; color: var(--ink-2); }
+table.breakdown td.says { max-width: 46ch; line-height: 1.5; }
+table.breakdown th.num, table.breakdown td.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.breakdown tr.gap td { background: color-mix(in srgb, var(--warn) 7%, transparent); }
+table.breakdown tr.superseded td { opacity: .55; text-decoration: line-through; }
+table.editable input, table.editable select { width: 100%; min-width: 86px; font: inherit; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px; }
+
+/* the three-state chip. Each state has its own colour and its own word; none of
+   them is ever rendered as a tick. */
+.chip { display: inline-block; font-size: .68rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+  padding: 3px 7px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-3); white-space: nowrap; }
+.chip.recorded { border-color: var(--ok); color: var(--ok); }
+.chip.notrecorded { border-color: var(--warn); color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, transparent); }
+.chip.notapplicable { border-color: var(--line-2); color: var(--ink-3); }
+.chip.expired, .chip.overdue { border-color: var(--bad); color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, transparent); }
+.chip.expiring, .chip.due { border-color: var(--warn); color: var(--warn); }
+.chip.valid, .chip.done { border-color: var(--ok); color: var(--ok); }
+.chip.unknown { border-color: var(--warn); color: var(--warn); background: color-mix(in srgb, var(--warn) 14%, transparent); }
+.chip.draft { border-color: var(--warn); color: var(--warn); margin-left: 6px; }
+
+/* the programme banner, shown verbatim */
+pre.banner { white-space: pre-wrap; font-family: var(--mono); font-size: .76rem; line-height: 1.55;
+  border: 1px solid var(--warn); border-left: 4px solid var(--warn); border-radius: var(--radius);
+  background: var(--surface-2); color: var(--ink-2); padding: 14px 16px; margin: 0 0 16px; overflow-x: auto; }
+
+/* the figures editor */
+.figure { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2);
+  padding: 12px 14px; margin: 0 0 12px; }
+.figure h4 { margin: 0 0 4px; font-size: .92rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.figure .why { margin: 0 0 10px; font-size: .8rem; color: var(--ink-3); line-height: 1.5; max-width: 80ch; }
+.figure .grid { display: grid; grid-template-columns: 160px 1fr 200px auto; gap: 10px; align-items: end; }
+@media (max-width: 860px) { .figure .grid { grid-template-columns: 1fr; } }
+.figure .field { margin: 0; }
+
+/* the programme section editor */
+.section-edit { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2);
+  padding: 12px 14px; margin: 0 0 12px; }
+.section-edit h4 { margin: 0 0 4px; font-size: .92rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.section-edit .guide { margin: 0 0 10px; font-size: .8rem; color: var(--ink-3); line-height: 1.5; max-width: 80ch; }
+.section-edit textarea { width: 100%; min-height: 86px; font: inherit; font-size: .85rem; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; resize: vertical; }
+.section-edit .row2 { margin-top: 10px; }
+
+.note.appendonly { border-left: 3px solid var(--accent); padding-left: 12px; }
+.note.nums { border-left: 3px solid var(--warn); padding-left: 12px; }
+
+.foot { margin: 36px 0 20px; font-size: .84rem; color: var(--ink-3); line-height: 1.6; }
+.foot p { margin: 0 0 10px; max-width: 86ch; }

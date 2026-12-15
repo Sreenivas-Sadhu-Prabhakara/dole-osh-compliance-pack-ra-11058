@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>DOLE OSH Compliance Pack · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> OSH Compliance Pack <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your records are stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Manufacturing &amp; fabrication · Philippines</p>
+    <h1>OSH compliance pack for a small Philippine shop</h1>
+    <p class="lede">RA 11058 and DO 198-18 scale what a workplace must have by its worker count and risk classification. This pack does the arithmetic once you have typed those numbers in from your own copy of the standards — and refuses to guess any of them for you.</p>
+    <div class="who">
+      <span class="pill">Small manufacturers, fabrication and machine shops</span>
+      <span class="pill reg">RA 11058 · DOLE DO 198-18</span>
+      <span class="pill">Runs on your machine · records stay here</span>
+    </div>
+  </section>
+
+  <div class="draftbar" id="draftbar" hidden>
+    <p class="d-head" id="draft-head"></p>
+    <ul class="d-list" id="draft-list"></ul>
+    <p class="d-foot">Nothing in this tool is a DOLE finding, a certification or legal advice. It counts days and compares counts, from the records you entered and the figures you confirmed, and from nothing else.</p>
+  </div>
+
+  <div class="siteline">
+    <div class="field">
+      <label for="asof">As of <span class="hint">leave at today, or look ahead to a date</span></label>
+      <div class="inp"><input type="date" id="asof"></div>
+    </div>
+    <div class="field">
+      <label for="risk-class">Risk classification <span class="hint">you classify your own shop from the standard's list — this tool holds no such list</span></label>
+      <select id="risk-class">
+        <option value="">— not recorded —</option>
+      </select>
+    </div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="stand" aria-pressed="true">Where we stand</button>
+    <button type="button" data-tab="required" aria-pressed="false">What's required</button>
+    <button type="button" data-tab="people" aria-pressed="false">Workers</button>
+    <button type="button" data-tab="training" aria-pressed="false">Training</button>
+    <button type="button" data-tab="hazards" aria-pressed="false">Hazard register</button>
+    <button type="button" data-tab="ledger" aria-pressed="false">Accidents &amp; committee</button>
+    <button type="button" data-tab="deadlines" aria-pressed="false">Deadlines</button>
+    <button type="button" data-tab="programme" aria-pressed="false">OSH programme</button>
+    <button type="button" data-tab="figures" aria-pressed="false">Figures &amp; thresholds</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── where we stand ───────── -->
+  <section class="card panel" id="panel-stand">
+    <h2>Where this shop stands, as far as this tool can tell</h2>
+    <div id="stand-headline"></div>
+    <h3 class="sub">What this tool cannot stand behind</h3>
+    <ul class="reasons" id="stand-gaps"></ul>
+    <p class="empty" id="stand-nogaps" hidden>Every figure has been confirmed against your own copy of the standard and every roll-up is complete.</p>
+
+    <h3 class="sub">Roll-ups, with "not recorded" kept as its own category</h3>
+    <div class="rollups" id="stand-rollups"></div>
+    <p class="note"><strong>Not recorded is not the same as not required, and it is not the same as nothing found.</strong> A worker with no training record is not an untrained worker — they are a worker whose training was never logged. An empty hazard register is not a safe workplace — it is a workplace with no assessment on record. This tool keeps the two apart everywhere, and will not round one into the other to give you a tidier number.</p>
+  </section>
+
+  <!-- ───────── what's required ───────── -->
+  <section class="card panel" id="panel-required" hidden>
+    <h2>What is required of this shop</h2>
+    <div id="req-headline"></div>
+    <div class="tablewrap">
+      <table class="breakdown" id="req-table">
+        <thead><tr><th>What</th><th class="num">Required</th><th class="num">On register</th><th class="num">Short</th><th>Says</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="req-empty" hidden></p>
+
+    <h3 class="sub">How this answer was arrived at</h3>
+    <ul class="reasons" id="req-why"></ul>
+
+    <h3 class="sub">The figures it rests on</h3>
+    <ul class="reasons basis" id="req-basis"></ul>
+
+    <h3 class="sub">If the headcount changed</h3>
+    <p class="hint">Crossing one of your own thresholds changes the requirement set. Ask before you take somebody on, not after.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="cross-from">From this many workers</label>
+        <div class="inp"><input type="number" id="cross-from" min="1" max="5000" step="1" value="1"></div>
+      </div>
+      <div class="field">
+        <label for="cross-to">To this many</label>
+        <div class="inp"><input type="number" id="cross-to" min="1" max="5000" step="1" value="10"></div>
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <button class="btn primary" type="button" id="cross-run">What changes?</button>
+      </div>
+    </div>
+    <div id="cross-answer"></div>
+  </section>
+
+  <!-- ───────── workers ───────── -->
+  <section class="card panel" id="panel-people" hidden>
+    <h2>Workers</h2>
+    <p class="note">Every threshold in the standards is counted from the worker count, so this register is the input to everything else. The <strong>worker code</strong> is your own payroll or worker number, and it is the only identifier that appears in an export, a filename or a printed report. Names stay in this tool, on this machine.</p>
+    <div id="head-says"></div>
+    <div class="tablewrap">
+      <table class="breakdown" id="people-table">
+        <thead><tr><th>Code</th><th>Name</th><th>Role</th><th>Area</th><th>Started</th><th>Left</th><th>Roles held</th><th>Last medical</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="people-empty" hidden>No workers on the register. With none recorded this tool can say nothing about any threshold.</p>
+
+    <h3 class="sub">Add or edit a worker</h3>
+    <form id="worker-form">
+      <div class="row3">
+        <div class="field"><label for="w-code">Worker code <span class="hint">your own payroll number</span></label><div class="inp"><input id="w-code" maxlength="64" required></div></div>
+        <div class="field"><label for="w-name">Name <span class="hint">stays on this machine</span></label><div class="inp"><input id="w-name" maxlength="200"></div></div>
+        <div class="field"><label for="w-role">Role</label><div class="inp"><input id="w-role" maxlength="200"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="w-area">Area or process</label><div class="inp"><input id="w-area" maxlength="200"></div></div>
+        <div class="field"><label for="w-hired">Started <span class="hint">required</span></label><div class="inp"><input type="date" id="w-hired" required></div></div>
+        <div class="field"><label for="w-left">Left <span class="hint">blank while employed</span></label><div class="inp"><input type="date" id="w-left"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="w-seat">OSH committee seat <span class="hint">blank if none</span></label><div class="inp"><input id="w-seat" maxlength="200"></div></div>
+        <div class="field"><label for="w-medical">Last medical examination</label><div class="inp"><input type="date" id="w-medical"></div></div>
+        <div class="field">
+          <label>Roles held</label>
+          <label class="check"><input type="checkbox" id="w-officer"> Safety officer</label>
+          <label class="check"><input type="checkbox" id="w-firstaider"> First-aider</label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="check"><input type="checkbox" id="w-medical-na"> Medical examination recorded as not applicable</label>
+        <div class="inp"><input id="w-medical-reason" maxlength="2000" placeholder="Why it does not apply — an unexplained exemption reads as a gap and will be refused"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save worker</button>
+        <button class="btn ghost" type="button" id="worker-reset">Clear the form</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ───────── training ───────── -->
+  <section class="card panel" id="panel-training" hidden>
+    <h2>Training, worker by required tier</h2>
+    <div id="training-headline"></div>
+    <div class="tablewrap">
+      <table class="breakdown" id="training-table">
+        <thead><tr><th>State</th><th>Worker</th><th>Tier</th><th>Certificate</th><th>Hours</th><th>Says</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="training-empty" hidden></p>
+
+    <h3 class="sub">Certificates on the register</h3>
+    <div class="tablewrap">
+      <table class="breakdown" id="certs-table">
+        <thead><tr><th>State</th><th>Worker</th><th>Tier</th><th>Reference</th><th>Issued</th><th>Expires</th><th>Says</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="certs-empty" hidden>No certificates recorded.</p>
+
+    <h3 class="sub">Record a certificate</h3>
+    <form id="cert-form">
+      <div class="row3">
+        <div class="field"><label for="c-worker">Worker code</label><div class="inp"><input id="c-worker" maxlength="64" required list="worker-codes"></div><datalist id="worker-codes"></datalist></div>
+        <div class="field"><label for="c-tier">Training tier <span class="hint">as named on your requirement table row</span></label><div class="inp"><input id="c-tier" maxlength="200" required></div></div>
+        <div class="field"><label for="c-ref">Certificate reference</label><div class="inp"><input id="c-ref" maxlength="120"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="c-hours">Hours printed on it <span class="hint">0 = not recorded</span></label><div class="inp"><input type="number" id="c-hours" min="0" max="10000" step="1" value="0"></div></div>
+        <div class="field"><label for="c-issued">Issued</label><div class="inp"><input type="date" id="c-issued"></div></div>
+        <div class="field"><label for="c-expires">Expires <span class="hint">as printed; blank is a gap, not forever</span></label><div class="inp"><input type="date" id="c-expires"></div></div>
+      </div>
+      <div class="field"><label for="c-provider">Training organisation <span class="hint">whether it is accredited is a fact about them this tool cannot check</span></label><div class="inp"><input id="c-provider" maxlength="200"></div></div>
+      <div class="field">
+        <label class="check"><input type="checkbox" id="c-noexpiry"> This certificate carries no expiry</label>
+        <div class="inp"><input id="c-noexpiry-reason" maxlength="2000" placeholder="Why — without a reason a blank expiry is a gap, not a certificate that lasts forever"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save certificate</button>
+        <a class="btn ghost" id="training-export" href="/api/export.csv?kind=training" download>Export the training board</a>
+      </div>
+    </form>
+  </section>
+
+  <!-- ───────── hazard register ───────── -->
+  <section class="card panel" id="panel-hazards" hidden>
+    <h2>Hazard and risk register</h2>
+    <div id="hazard-headline"></div>
+    <div class="tablewrap">
+      <table class="breakdown" id="hazard-table">
+        <thead><tr><th>State</th><th>Ref</th><th>Area</th><th>Hazard</th><th class="num">Score</th><th>Review</th><th>Says</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="hazard-empty" hidden></p>
+
+    <h3 class="sub">Areas recorded as assessed with nothing found</h3>
+    <p class="hint">This is the only way a "nothing found" appears anywhere in this tool, and it is a claim somebody made on a date — not the absence of a hazard row.</p>
+    <div class="tablewrap">
+      <table class="breakdown" id="clear-table">
+        <thead><tr><th>Area</th><th>Assessed</th><th>By</th><th>How</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="clear-empty" hidden>No area has been recorded as assessed with nothing found.</p>
+
+    <h3 class="sub">Record a hazard</h3>
+    <form id="hazard-form">
+      <div class="row3">
+        <div class="field"><label for="h-ref">Reference <span class="hint">blank for the next one</span></label><div class="inp"><input id="h-ref" maxlength="120"></div></div>
+        <div class="field"><label for="h-area">Area or process</label><div class="inp"><input id="h-area" maxlength="200" required></div></div>
+        <div class="field"><label for="h-assessed">Assessed on <span class="hint">blank = written down, not assessed</span></label><div class="inp"><input type="date" id="h-assessed"></div></div>
+      </div>
+      <div class="field"><label for="h-what">What the hazard is</label><div class="inp"><input id="h-what" maxlength="2000" required></div></div>
+      <div class="row3">
+        <div class="field"><label for="h-by">Assessed by</label><div class="inp"><input id="h-by" maxlength="200"></div></div>
+        <div class="field"><label for="h-likelihood">Likelihood 1–5 <span class="hint">your own scale; 0 = not recorded</span></label><div class="inp"><input type="number" id="h-likelihood" min="0" max="5" step="1" value="0"></div></div>
+        <div class="field"><label for="h-severity">Severity 1–5 <span class="hint">0 = not recorded</span></label><div class="inp"><input type="number" id="h-severity" min="0" max="5" step="1" value="0"></div></div>
+      </div>
+      <div class="field"><label for="h-controls">Controls in place</label><div class="inp"><input id="h-controls" maxlength="2000"></div></div>
+      <div class="field">
+        <label class="check"><input type="checkbox" id="h-controls-na"> No control is needed</label>
+        <div class="inp"><input id="h-controls-reason" maxlength="2000" placeholder="Why — a decision that none is needed takes a reason"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save hazard</button>
+        <a class="btn ghost" href="/api/export.csv?kind=hazards" download>Export the register</a>
+      </div>
+    </form>
+
+    <h3 class="sub">Record an area as assessed with nothing found</h3>
+    <form id="clear-form">
+      <div class="row3">
+        <div class="field"><label for="cl-area">Area</label><div class="inp"><input id="cl-area" maxlength="200" required></div></div>
+        <div class="field"><label for="cl-on">Assessed on</label><div class="inp"><input type="date" id="cl-on" required></div></div>
+        <div class="field"><label for="cl-by">By whom</label><div class="inp"><input id="cl-by" maxlength="200" required></div></div>
+      </div>
+      <div class="field"><label for="cl-method">How it was assessed</label><div class="inp"><input id="cl-method" maxlength="2000"></div></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Record the finding</button></div>
+    </form>
+  </section>
+
+  <!-- ───────── accidents & committee ───────── -->
+  <section class="card panel" id="panel-ledger" hidden>
+    <h2>Accident and committee ledger</h2>
+    <p class="note appendonly"><strong>This ledger is append-only.</strong> There is no edit path and no delete path. A correction is a new entry that names the one it supersedes and says why, and both stay in the ledger forever. The <em>recorded</em> time comes from this machine's clock when the entry was written; the <em>event</em> date is what you say happened and is a separate, labelled field.</p>
+
+    <h3 class="sub">Accidents and illnesses that stand</h3>
+    <div class="tablewrap">
+      <table class="breakdown" id="accidents-table">
+        <thead><tr><th>Ref</th><th>Occurred</th><th>Worker</th><th>Area</th><th>Category</th><th class="num">Days lost</th><th>Reported</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="accidents-empty" hidden>No accident or illness recorded. That is an empty register, not a workplace with no accidents.</p>
+
+    <h3 class="sub">Committee meetings that stand</h3>
+    <div class="tablewrap">
+      <table class="breakdown" id="meetings-table">
+        <thead><tr><th>Ref</th><th>Held</th><th>Present</th><th>Minutes</th><th>Agenda</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="meetings-empty" hidden>No committee meeting recorded. That is an empty register, not a period in which no meeting was required.</p>
+
+    <h3 class="sub">The ledger itself, every entry including corrections</h3>
+    <div class="tablewrap">
+      <table class="breakdown" id="entries-table">
+        <thead><tr><th class="num">#</th><th>Kind</th><th>Recorded at</th><th>Event date</th><th>Ref</th><th>State</th><th>Reason for the correction</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="entries-empty" hidden>The ledger is empty.</p>
+
+    <h3 class="sub">Append an entry</h3>
+    <form id="entry-form">
+      <div class="row3">
+        <div class="field">
+          <label for="e-kind">Kind</label>
+          <select id="e-kind">
+            <option value="accident">Accident or illness</option>
+            <option value="meeting">Committee meeting</option>
+          </select>
+        </div>
+        <div class="field"><label for="e-supersedes">Corrects entry # <span class="hint">0 for a new record</span></label><div class="inp"><input type="number" id="e-supersedes" min="0" step="1" value="0"></div></div>
+        <div class="field"><label for="e-by">Recorded by</label><div class="inp"><input id="e-by" maxlength="200"></div></div>
+      </div>
+      <div class="field" id="e-reason-field" hidden>
+        <label for="e-reason">Reason for the correction <span class="hint">required — it is the only account anyone will have of why the record changed</span></label>
+        <div class="inp"><input id="e-reason" maxlength="2000"></div>
+        <label class="check"><input type="checkbox" id="e-withdrawn"> Withdraw the original without replacing it</label>
+      </div>
+
+      <div id="e-accident">
+        <div class="row3">
+          <div class="field"><label for="a-ref">Your incident reference</label><div class="inp"><input id="a-ref" maxlength="120"></div></div>
+          <div class="field"><label for="a-occurred">Occurred on <span class="hint">the day it happened</span></label><div class="inp"><input type="date" id="a-occurred"></div></div>
+          <div class="field">
+            <label for="a-category">Category</label>
+            <select id="a-category"></select>
+          </div>
+        </div>
+        <div class="row3">
+          <div class="field"><label for="a-worker">Worker code <span class="hint">blank where nobody was hurt</span></label><div class="inp"><input id="a-worker" maxlength="64" list="worker-codes"></div></div>
+          <div class="field"><label for="a-area">Area</label><div class="inp"><input id="a-area" maxlength="200"></div></div>
+          <div class="field"><label for="a-dayslost">Working days lost <span class="hint">0 = none recorded</span></label><div class="inp"><input type="number" id="a-dayslost" min="0" max="10000" step="1" value="0"></div></div>
+        </div>
+        <div class="field"><label for="a-account">What happened</label><div class="inp"><input id="a-account" maxlength="2000"></div></div>
+        <div class="row2">
+          <div class="field"><label for="a-reported">Report filed on <span class="hint">blank = not filed as far as this tool knows</span></label><div class="inp"><input type="date" id="a-reported"></div></div>
+          <div class="field"><label for="a-reportref">Receiving office's reference</label><div class="inp"><input id="a-reportref" maxlength="120"></div></div>
+        </div>
+      </div>
+
+      <div id="e-meeting" hidden>
+        <div class="row3">
+          <div class="field"><label for="m-ref">Your reference for the meeting</label><div class="inp"><input id="m-ref" maxlength="120"></div></div>
+          <div class="field"><label for="m-held">Held on</label><div class="inp"><input type="date" id="m-held"></div></div>
+          <div class="field"><label for="m-present">Present <span class="hint">worker codes, space separated</span></label><div class="inp"><input id="m-present" maxlength="2000"></div></div>
+        </div>
+        <div class="field"><label for="m-agenda">Agenda</label><div class="inp"><input id="m-agenda" maxlength="2000"></div></div>
+        <div class="field"><label for="m-minutes">Minutes, or where the signed paper is kept</label><div class="inp"><input id="m-minutes" maxlength="2000"></div></div>
+        <div class="field"><label class="check"><input type="checkbox" id="m-filed"> Signed minutes exist and are filed</label></div>
+      </div>
+
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Append to the ledger</button>
+        <a class="btn ghost" href="/api/export.csv?kind=accidents" download>Export accidents</a>
+        <a class="btn ghost" href="/api/export.csv?kind=meetings" download>Export meetings</a>
+      </div>
+    </form>
+  </section>
+
+  <!-- ───────── deadlines ───────── -->
+  <section class="card panel" id="panel-deadlines" hidden>
+    <h2>Everything with a date against it</h2>
+    <div id="alerts-headline"></div>
+    <div class="counts" id="alerts-counts"></div>
+    <div class="tablewrap">
+      <table class="breakdown" id="alerts-table">
+        <thead><tr><th>Level</th><th>What</th><th>Ref</th><th>From</th><th>Due</th><th class="num">Days</th><th>Says</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">A row reading <strong>this tool cannot answer</strong> is not a clear row. It means a window, an interval or a record is missing — and it is the state most easily mistaken for fine, which is why it sorts to the top. Every row names the figure its deadline came from and whether that figure has been confirmed.</p>
+
+    <h3 class="sub">Annual medical and exposure report</h3>
+    <form id="annual-form">
+      <div class="row3">
+        <div class="field"><label for="an-year">Year it covers</label><div class="inp"><input type="number" id="an-year" min="1900" max="2200" step="1"></div></div>
+        <div class="field"><label for="an-filed">Filed on <span class="hint">blank clears it back to not recorded</span></label><div class="inp"><input type="date" id="an-filed"></div></div>
+        <div class="field"><label>&nbsp;</label><button class="btn primary" type="submit">Record the filing</button></div>
+      </div>
+    </form>
+    <div class="tablewrap">
+      <table class="breakdown" id="annual-table">
+        <thead><tr><th>Year</th><th>Filed on</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="annual-empty" hidden>No annual report recorded as filed for any year.</p>
+  </section>
+
+  <!-- ───────── OSH programme ───────── -->
+  <section class="card panel" id="panel-programme" hidden>
+    <h2>OSH programme — working template</h2>
+    <pre class="banner" id="programme-banner"></pre>
+    <div id="programme-status"></div>
+    <div class="btnrow">
+      <a class="btn primary" href="/api/programme.txt" download>Download the template as text</a>
+    </div>
+
+    <h3 class="sub">Establishment</h3>
+    <form id="estab-form">
+      <div class="row2">
+        <div class="field"><label for="es-name">Registered name</label><div class="inp"><input id="es-name" maxlength="200"></div></div>
+        <div class="field"><label for="es-address">Address of the workplace</label><div class="inp"><input id="es-address" maxlength="2000"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="es-risk-source">Where you read which risk class this establishment falls in</label><div class="inp"><input id="es-risk-source" maxlength="2000"></div></div>
+        <div class="field"><label>&nbsp;</label><label class="check"><input type="checkbox" id="es-risk-confirmed"> I have confirmed the classification against the standard's own list</label></div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save establishment</button></div>
+    </form>
+
+    <h3 class="sub">Sections</h3>
+    <div id="sections"></div>
+
+    <h3 class="sub">Add a section of your own</h3>
+    <p class="hint">Add whatever your copy of RA 11058 and DO 198-18 requires that this outline is missing. That is the point of the exercise.</p>
+    <form id="section-add">
+      <div class="row2">
+        <div class="field"><label for="sec-key">Key <span class="hint">a short name with no spaces</span></label><div class="inp"><input id="sec-key" maxlength="64" required></div></div>
+        <div class="field"><label for="sec-heading">Heading</label><div class="inp"><input id="sec-heading" maxlength="200" required></div></div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Add the section</button></div>
+    </form>
+  </section>
+
+  <!-- ───────── figures & thresholds ───────── -->
+  <section class="card panel" id="panel-figures" hidden>
+    <h2>Figures and thresholds</h2>
+    <p class="note nums"><strong>This tool states no figure from the standards.</strong> RA 11058 and DO 198-18 are real instruments and this tool names them. It does not state their numbers — not a threshold, not a training-hour figure, not a reporting window, not a penalty amount, not a section number. Every figure below ships blank. You read it off your own copy, type it in, and record where you read it. Until you confirm it, everything derived from it is stamped <strong>DRAFT</strong>, and that is deliberate: a requirement list built from a number nobody checked is exactly what makes a shop believe it is compliant when it is not.</p>
+    <div id="figures"></div>
+
+    <h3 class="sub">The requirement table</h3>
+    <p class="hint">One row per worker-count range per risk classification. Ranges at the same classification must not overlap. An upper limit of 0 means no upper limit. This table ships empty, and while it is empty this tool will tell you it cannot say what is required of you — which is not the same as nothing being required.</p>
+    <div class="tablewrap">
+      <table class="breakdown editable" id="table-editor">
+        <thead><tr><th>From</th><th>To</th><th>Risk class</th><th>Safety officers</th><th>First-aiders</th><th>Committee</th><th>Training tier(s)</th><th>Note</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="btnrow">
+      <button class="btn ghost" type="button" id="table-add">Add a row</button>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="table-source">Where you read this table</label><div class="inp"><input id="table-source" maxlength="2000"></div></div>
+      <div class="field"><label for="table-by">Confirmed by</label><div class="inp"><input id="table-by" maxlength="200"></div></div>
+    </div>
+    <div class="btnrow">
+      <label class="check"><input type="checkbox" id="table-confirmed"> I have confirmed every row against my own copy of the standard</label>
+      <button class="btn primary" type="button" id="table-save">Save the table</button>
+      <a class="btn ghost" href="/api/export.csv?kind=parameters" download>Export every figure</a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p><strong>What this tool is not.</strong> It is not a DOLE form, not a certification, not legal advice, and not a finding that your shop is compliant. It counts days, compares counts against figures you supplied, and names the figure behind every answer. The named instruments are <span id="acts"></span>.</p>
+    <p><strong>Where your records live.</strong> One JSON file on this machine, at <span class="tag" id="data-file-foot"></span>, written owner-readable only. It holds employment records, training records, medical examination dates and accident records — sensitive personal data about identified people. Anyone who can read the operating-system account running this tool can read that file, and that is the whole of the access control. The tool makes <strong>no outbound network call of any kind</strong>.</p>
+    <p><strong>A related tool.</strong> For an Indian employer's Internal Committee under the workplace harassment Act, the companion tool is the <a href="https://sreenivas-sadhu-prabhakara.github.io/posh-act-compliance-box/">PoSH Act Compliance Box</a>. Different country, different Act, same shape of problem.</p>
+    <p><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All Open MSME tools</a></p>
+  </footer>
+
+</main>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
