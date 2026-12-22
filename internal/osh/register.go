@@ -45,7 +45,12 @@ type Establishment struct {
 	// standard's own list.
 	RiskConfirmed bool   `json:"riskConfirmed"`
 	Note          string `json:"note"`
+	// RiskOrder is the department order the class was read from; see orders.go.
+	RiskOrder Order `json:"riskOrder,omitempty"`
 }
+
+// WrongOrder reports a classification confirmed against the replaced order.
+func (e Establishment) WrongOrder() bool { return e.RiskConfirmed && e.RiskOrder != OrderCurrent }
 
 // New starts an empty register: no figures confirmed, no thresholds recorded,
 // the programme template shipped empty and unverified.
@@ -93,6 +98,9 @@ func (r *Register) Normalise() {
 	}
 	if r.Establishment.RiskClass == "" {
 		r.Establishment.RiskConfirmed = false
+		r.Establishment.RiskOrder = ""
+	} else if r.Establishment.RiskOrder == "" {
+		r.Establishment.RiskOrder = orderOf(r.Establishment.RiskSource, OrderFormer)
 	}
 	// The programme's copy of the establishment details follows the
 	// register's, so a rendered document cannot disagree with the screen. The
@@ -115,6 +123,10 @@ func (r *Register) SetEstablishment(e Establishment) error {
 	}
 	if e.RiskConfirmed && strings.TrimSpace(e.RiskSource) == "" {
 		return fmt.Errorf("the risk classification cannot be confirmed without saying where you read which class this establishment falls in")
+	}
+	e.RiskOrder = ""
+	if e.RiskClass != "" {
+		e.RiskOrder = orderSaved(e.RiskSource, r.Establishment.RiskSource, r.Establishment.RiskOrder)
 	}
 	r.Establishment = e
 	r.Normalise()
@@ -273,6 +285,10 @@ func (r *Register) RequirementSetOn(asOf Date) RequirementSet {
 		set.Basis.Draft = true
 		set.Basis.Rests = append(set.Basis.Rests,
 			fmt.Sprintf("Risk classification: %s, NOT CONFIRMED against the standard's own list of activities", r.Establishment.RiskClass))
+	} else if r.Establishment.WrongOrder() {
+		set.Basis.Draft = true
+		set.Basis.Rests = append(set.Basis.Rests,
+			fmt.Sprintf("Risk classification: %s, %s", r.Establishment.RiskClass, wrongOrderSays(r.Establishment.RiskOrder)))
 	} else if r.Establishment.RiskConfirmed {
 		set.Basis.Rests = append(set.Basis.Rests,
 			fmt.Sprintf("Risk classification: %s, confirmed against %s", r.Establishment.RiskClass, sourceOr(r.Establishment.RiskSource)))
@@ -327,7 +343,7 @@ func (r *Register) Summarise(asOf Date) Overview {
 		for _, item := range out.Unconfirmed {
 			names = append(names, item.Label)
 		}
-		out.Gaps = append(out.Gaps, fmt.Sprintf("%d figure(s) missing or unconfirmed against the standard: %s. Everything derived from them is stamped DRAFT.", len(names), strings.Join(names, "; ")))
+		out.Gaps = append(out.Gaps, fmt.Sprintf("%d figure(s) missing or unconfirmed against the rules in force: %s. Everything derived from them is stamped DRAFT.", len(names), strings.Join(names, "; ")))
 	}
 	if r.Establishment.RiskClass == "" {
 		out.Gaps = append(out.Gaps, "The establishment's risk classification is not recorded, and every threshold in the standards keys off it.")
@@ -478,17 +494,17 @@ func (r *Register) CSVRows(kind string, asOf Date) ([][]string, error) {
 		return rows, nil
 
 	case "parameters":
-		rows := [][]string{{"key", "figure", "value", "unit", "from the standards", "confirmed", "confirmed on", "confirmed by", "source", "used for"}}
+		rows := [][]string{{"key", "figure", "value", "unit", "from the standards", "confirmed", "confirmed on", "confirmed by", "source", "used for", "read from"}}
 		for _, item := range r.Params.Items {
 			rows = append(rows, []string{item.Key, item.Label, item.Shown(), string(item.Unit),
-				yesNo(item.Statutory), yesNo(item.Confirmed), item.ConfirmedOn.String(), item.ConfirmedBy, item.Source, item.Why})
+				yesNo(item.Statutory), yesNo(item.Confirmed), item.ConfirmedOn.String(), item.ConfirmedBy, item.Source, item.Why, string(item.Order)})
 		}
 		for i, band := range r.Params.Table.Bands {
 			rows = append(rows, []string{fmt.Sprintf("table.row.%d", i+1), band.Range() + " at " + classOrAny(band.RiskClass) + " risk",
 				fmt.Sprintf("%d safety officer(s), %d first-aider(s), %d committee member(s), tier %q",
 					band.SafetyOfficers, band.FirstAiders, band.CommitteeMembers, band.TrainingTier),
 				"row", "yes", yesNo(r.Params.Table.Confirmed), r.Params.Table.ConfirmedOn.String(),
-				r.Params.Table.ConfirmedBy, r.Params.Table.Source, band.Note})
+				r.Params.Table.ConfirmedBy, r.Params.Table.Source, band.Note, string(r.Params.Table.Order)})
 		}
 		return rows, nil
 	}

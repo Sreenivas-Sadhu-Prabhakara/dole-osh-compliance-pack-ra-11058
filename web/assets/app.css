@@ -25,11 +25,16 @@
 /* the DRAFT banner that sits above everything while a figure is unconfirmed */
 .draftbar { border: 1px solid var(--warn); border-left: 4px solid var(--warn); border-radius: var(--radius);
   background: var(--surface-2); padding: 14px 16px; margin: 18px 0 0; }
-.draftbar .d-head { margin: 0 0 8px; font-weight: 800; color: var(--warn); font-size: .95rem;
+.draftbar .d-head { margin: 0 0 8px; font-weight: 800; color: color-mix(in srgb, var(--warn) 80%, var(--ink)); font-size: .95rem;
   text-transform: uppercase; letter-spacing: .04em; }
 .draftbar .d-list { margin: 0; padding-left: 18px; font-size: .88rem; color: var(--ink-2); }
 .draftbar .d-list li { margin: 4px 0; }
 .draftbar .d-foot { margin: 10px 0 0; font-size: .8rem; color: var(--ink-3); }
+
+/* what was read from the replaced department order, one button each */
+#outdated > p { margin: 0 0 8px; font-size: .88rem; color: var(--ink-2); }
+#outdated .d-list li { margin: 10px 0; }
+#outdated .d-list .btn { display: block; margin-top: 6px; }
 
 .siteline { display: grid; grid-template-columns: 190px 1fr; gap: 14px; align-items: end; margin: 22px 0 0; }
 .siteline .field { margin: 0; }
@@ -46,7 +51,7 @@ label.check input { margin-right: 6px; }
 .verdict .v { margin: 0; font-size: 1.02rem; font-weight: 700; line-height: 1.45; }
 .verdict .sub { margin: 8px 0 0; font-size: .86rem; color: var(--ink-2); }
 .verdict.unknown { border-left: 4px solid var(--warn); }
-.verdict.unknown .v { color: var(--warn); }
+.verdict.unknown .v { color: color-mix(in srgb, var(--warn) 80%, var(--ink)); }
 .verdict.bad { border-left: 4px solid var(--bad); }
 .verdict.bad .v { color: var(--bad); }
 .verdict.ok { border-left: 4px solid var(--ok); }
@@ -63,7 +68,7 @@ label.check input { margin-right: 6px; }
 .rollups .r .nums { display: flex; gap: 12px; margin: 0 0 8px; }
 .rollups .r .nums span { font-size: .74rem; color: var(--ink-3); }
 .rollups .r .nums b { display: block; font-size: 1.35rem; font-variant-numeric: tabular-nums; color: var(--ink); letter-spacing: -.02em; }
-.rollups .r .nums .gap b { color: var(--warn); }
+.rollups .r .nums .gap b { color: color-mix(in srgb, var(--warn) 80%, var(--ink)); }
 .rollups .r p { margin: 0; font-size: .8rem; color: var(--ink-2); line-height: 1.5; }
 
 .counts { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 16px; }
@@ -71,7 +76,7 @@ label.check input { margin-right: 6px; }
   background: var(--surface-2); padding: 10px 12px; }
 .counts .c .n { font-size: 1.45rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .counts .c .l { font-size: .7rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
-.counts .c.warn { border-left: 3px solid var(--warn); } .counts .c.warn .n { color: var(--warn); }
+.counts .c.warn { border-left: 3px solid var(--warn); } .counts .c.warn .n { color: color-mix(in srgb, var(--warn) 80%, var(--ink)); }
 .counts .c.bad { border-left: 3px solid var(--bad); } .counts .c.bad .n { color: var(--bad); }
 .counts .c.ok { border-left: 3px solid var(--ok); } .counts .c.ok .n { color: var(--ok); }
 .counts .c.grey { border-left: 3px solid var(--line-2); }
@@ -94,13 +99,13 @@ table.editable input, table.editable select { width: 100%; min-width: 86px; font
 .chip { display: inline-block; font-size: .68rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
   padding: 3px 7px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-3); white-space: nowrap; }
 .chip.recorded { border-color: var(--ok); color: var(--ok); }
-.chip.notrecorded { border-color: var(--warn); color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, transparent); }
+.chip.notrecorded { border-color: var(--warn); color: color-mix(in srgb, var(--warn) 80%, var(--ink)); background: color-mix(in srgb, var(--warn) 12%, transparent); }
 .chip.notapplicable { border-color: var(--line-2); color: var(--ink-3); }
 .chip.expired, .chip.overdue { border-color: var(--bad); color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, transparent); }
-.chip.expiring, .chip.due { border-color: var(--warn); color: var(--warn); }
+.chip.expiring, .chip.due { border-color: var(--warn); color: color-mix(in srgb, var(--warn) 80%, var(--ink)); }
 .chip.valid, .chip.done { border-color: var(--ok); color: var(--ok); }
-.chip.unknown { border-color: var(--warn); color: var(--warn); background: color-mix(in srgb, var(--warn) 14%, transparent); }
-.chip.draft { border-color: var(--warn); color: var(--warn); margin-left: 6px; }
+.chip.unknown { border-color: var(--warn); color: color-mix(in srgb, var(--warn) 80%, var(--ink)); background: color-mix(in srgb, var(--warn) 14%, transparent); }
+.chip.draft { border-color: var(--warn); color: color-mix(in srgb, var(--warn) 80%, var(--ink)); margin-left: 6px; }
 
 /* the programme banner, shown verbatim */
 pre.banner { white-space: pre-wrap; font-family: var(--mono); font-size: .76rem; line-height: 1.55;

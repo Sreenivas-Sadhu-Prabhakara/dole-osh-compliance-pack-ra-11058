@@ -71,6 +71,7 @@ func (s *Server) routes() {
 	s.mux.HandleFunc("PUT /api/establishment", s.handlePutEstablishment)
 	s.mux.HandleFunc("PUT /api/param", s.handlePutParam)
 	s.mux.HandleFunc("PUT /api/table", s.handlePutTable)
+	s.mux.HandleFunc("POST /api/check-again", s.handleCheckAgain)
 	s.mux.HandleFunc("PUT /api/worker", s.handlePutWorker)
 	s.mux.HandleFunc("DELETE /api/worker", s.handleDeleteWorker)
 	s.mux.HandleFunc("PUT /api/certificate", s.handlePutCertificate)
@@ -102,6 +103,9 @@ type stateResponse struct {
 	WAIRFrom      []string          `json:"wairFrom"`
 	Banner        string            `json:"banner"`
 	Acts          []string          `json:"acts"`
+	// Outdated is what was confirmed against the replaced DO 198-18.
+	Outdated []osh.Outdated `json:"outdated"`
+	CSHPNote string         `json:"cshpNote"`
 }
 
 func (s *Server) handleState(w http.ResponseWriter, r *http.Request) {
@@ -118,6 +122,7 @@ func (s *Server) handleState(w http.ResponseWriter, r *http.Request) {
 		WAIRFrom:      []string{osh.WAIRFromIncident, osh.WAIRFromMonthEnd},
 		Banner:        osh.TemplateBanner,
 		Acts:          []string{osh.ActName, osh.DOName},
+		CSHPNote:      osh.CSHPNote,
 	}
 	s.store.Read(func(reg *osh.Register) {
 		out.Establishment = reg.Establishment
@@ -127,6 +132,7 @@ func (s *Server) handleState(w http.ResponseWriter, r *http.Request) {
 		out.Hazards = append(out.Hazards, reg.Hazards...)
 		out.ClearAreas = append(out.ClearAreas, reg.ClearAreas...)
 		out.Programme = reg.Program
+		out.Outdated = reg.Outdated()
 		for year, filed := range reg.AnnualFilings {
 			out.AnnualFilings[strconv.Itoa(year)] = filed.String()
 		}
@@ -361,6 +367,25 @@ func (s *Server) handlePutTable(w http.ResponseWriter, r *http.Request) {
 	if err := s.store.Write(func(reg *osh.Register) error {
 		return reg.Params.SetTable(in.Bands, in.Source, in.Confirmed, in.ConfirmedBy, today)
 	}); err != nil {
+		writeError(w, http.StatusBadRequest, err)
+		return
+	}
+	s.handleState(w, r)
+}
+
+type checkAgainRequest struct {
+	Kind string `json:"kind"`
+	Key  string `json:"key"`
+}
+
+func (s *Server) handleCheckAgain(w http.ResponseWriter, r *http.Request) {
+	var in checkAgainRequest
+	if err := decodeBody(r, &in); err != nil {
+		writeError(w, http.StatusBadRequest, err)
+		return
+	}
+	today := s.today()
+	if err := s.store.Write(func(reg *osh.Register) error { return reg.CheckAgain(in.Kind, in.Key, today) }); err != nil {
 		writeError(w, http.StatusBadRequest, err)
 		return
 	}

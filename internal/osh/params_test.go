@@ -60,7 +60,7 @@ func TestConfirmingNeedsAFigureAndASource(t *testing.T) {
 	if err := params.Set(KeyWAIRWindowDays, 30, "", "", true, "me", today); err == nil {
 		t.Error("confirming without saying where the figure was read must be refused")
 	}
-	if err := params.Set(KeyWAIRWindowDays, 30, "", "DO 198-18, my printed copy", true, "me", today); err != nil {
+	if err := params.Set(KeyWAIRWindowDays, 30, "", "DO 252-25, my printed copy", true, "me", today); err != nil {
 		t.Fatalf("a recorded figure with a source should confirm: %v", err)
 	}
 	item, _ := params.Find(KeyWAIRWindowDays)
@@ -75,7 +75,7 @@ func TestConfirmingNeedsAFigureAndASource(t *testing.T) {
 	}
 
 	// Un-confirming clears the audit fields rather than leaving a stale date.
-	if err := params.Set(KeyWAIRWindowDays, 30, "", "DO 198-18, my printed copy", false, "me", today); err != nil {
+	if err := params.Set(KeyWAIRWindowDays, 30, "", "DO 252-25, my printed copy", false, "me", today); err != nil {
 		t.Fatal(err)
 	}
 	item, _ = params.Find(KeyWAIRWindowDays)
@@ -90,7 +90,7 @@ func TestChoiceParameterRefusesAnUnknownOption(t *testing.T) {
 	if err := params.Set(KeyWAIRCountFrom, 0, "whenever we get round to it", "x", false, "", today); err == nil {
 		t.Error("an option outside the list must be refused — a select that submits its own label is a real bug class")
 	}
-	if err := params.Set(KeyWAIRCountFrom, 0, WAIRFromMonthEnd, "DO 198-18, my copy", true, "me", today); err != nil {
+	if err := params.Set(KeyWAIRCountFrom, 0, WAIRFromMonthEnd, "DO 252-25, my copy", true, "me", today); err != nil {
 		t.Fatal(err)
 	}
 	if params.Str(KeyWAIRCountFrom) != WAIRFromMonthEnd {

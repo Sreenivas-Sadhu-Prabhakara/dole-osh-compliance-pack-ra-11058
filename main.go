@@ -11,7 +11,7 @@
 // shop completes, section by section, marking each one sourced as they check it
 // against the standard.
 //
-// Republic Act No. 11058 and DOLE Department Order No. 198, Series of 2018 are
+// Republic Act No. 11058 and DOLE Department Order No. 252, Series of 2025 are
 // real instruments and this tool names them. It does NOT state their numbers.
 // Every threshold, training-hour figure and reporting window is an editable
 // parameter that ships unset and unconfirmed, and anything derived from an
@@ -82,7 +82,7 @@ func run(addr, data string) error {
 	}
 
 	out := log.New(os.Stdout, "", 0)
-	out.Printf("DOLE OSH Compliance Pack (RA 11058 / DO 198-18)")
+	out.Printf("DOLE OSH Compliance Pack (RA 11058 / DO 252-25)")
 	out.Printf("  open      http://%s", listener.Addr().String())
 	out.Printf("  data file %s", store.Path())
 	out.Printf("  private   worker medical and accident records stay in that file; nothing is sent anywhere")

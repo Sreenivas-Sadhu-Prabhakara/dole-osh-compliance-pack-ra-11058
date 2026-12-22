@@ -9,7 +9,7 @@ import (
 
 // Every figure this tool counts with lives in this file and nowhere else.
 //
-// RA 11058 and DOLE DO 198-18 are real instruments and this tool names them.
+// RA 11058 and DOLE DO 252-25 are real instruments and this tool names them.
 // What this tool does NOT do is state their numbers from memory. How many
 // safety officers a shop needs, how many first-aiders, how many people sit on
 // the OSH committee, how many hours of mandatory OSH training each tier runs
@@ -21,7 +21,7 @@ import (
 // worse than printing nothing.
 //
 // So: each figure ships UNSET and UNCONFIRMED. The operator reads it off their
-// own copy of RA 11058 and DO 198-18, types it in, and records where they read
+// own copy of RA 11058 and DO 252-25, types it in, and records where they read
 // it. Until they do, anything derived from it is stamped DRAFT and says which
 // figure it is waiting on. That is deliberate and it is not a bug: a
 // requirement list derived from a number nobody checked is exactly the thing
@@ -34,7 +34,7 @@ import (
 // The named instruments, written once.
 const (
 	ActName = "Republic Act No. 11058 (An Act Strengthening Compliance with Occupational Safety and Health Standards)"
-	DOName  = "DOLE Department Order No. 198, Series of 2018 (the implementing rules and regulations of RA 11058)"
+	DOName  = "DOLE Department Order No. 252, Series of 2025 (the revised implementing rules and regulations of RA 11058, in force since 16 May 2025)"
 )
 
 // Unit is what a parameter is counted in. It drives the input the interface
@@ -73,13 +73,27 @@ type Param struct {
 	Statutory bool `json:"statutory"`
 	// Why is what the figure is used for, in the operator's language.
 	Why string `json:"why"`
-	// Source is the operator's own citation, in their own words — "DO 198-18,
+	// Source is the operator's own citation, in their own words — "DO 252-25,
 	// printed copy from the DOLE regional office, page 9" is a perfectly good
 	// source. This tool never fills it in.
 	Source      string `json:"source"`
 	Confirmed   bool   `json:"confirmed"`
 	ConfirmedOn Date   `json:"confirmedOn"`
 	ConfirmedBy string `json:"confirmedBy"`
+	// Order is the department order the figure was read from; see orders.go.
+	Order Order `json:"order,omitempty"`
+	// Former is the DO 198-18 figure this one replaced, if there was one.
+	Former *Former `json:"former,omitempty"`
+
+	// wanted is the order in force on the day being asked about, set by On.
+	wanted Order
+}
+
+// keepFormer puts a DO 198-18 figure aside before the current one replaces it.
+func (p *Param) keepFormer() {
+	if p.Recorded() && p.Order == OrderFormer {
+		p.Former = &Former{p.Value, p.Choice, p.Source, p.Confirmed, p.ConfirmedOn, p.ConfirmedBy}
+	}
 }
 
 // MarshalJSON sends the derived sentences out with the figure. The interface
@@ -93,7 +107,8 @@ func (p Param) MarshalJSON() ([]byte, error) {
 		Shown    string `json:"shown"`
 		Recorded bool   `json:"recorded"`
 		Blocks   bool   `json:"blocks"`
-	}{plain(p), p.Says(), p.Shown(), p.Recorded(), p.Blocks()})
+		Outdated bool   `json:"outdated"`
+	}{plain(p), p.Says(), p.Shown(), p.Recorded(), p.Blocks(), p.WrongOrder()})
 }
 
 // Recorded reports whether a figure has been typed in at all.
@@ -105,12 +120,13 @@ func (p Param) Recorded() bool {
 }
 
 // Blocks reports whether anything derived from this parameter must be stamped
-// DRAFT: a statutory figure that is missing, or present but unconfirmed.
+// DRAFT: a statutory figure that is missing, present but unconfirmed, or
+// confirmed against an order that was not in force on the day.
 func (p Param) Blocks() bool {
 	if !p.Statutory {
 		return false
 	}
-	return !p.Recorded() || !p.Confirmed
+	return !p.Recorded() || !p.Confirmed || p.WrongOrder()
 }
 
 // Says is the one sentence an alert prints about this figure, so that every
@@ -123,6 +139,8 @@ func (p Param) Says() string {
 		return fmt.Sprintf("%s: %s, NOT CONFIRMED against the standard", p.Label, p.Shown())
 	case !p.Statutory:
 		return fmt.Sprintf("%s: %s, this tool's own setting and not a figure from the standards", p.Label, p.Shown())
+	case p.WrongOrder():
+		return fmt.Sprintf("%s: %s, %s", p.Label, p.Shown(), wrongOrderSays(p.Order))
 	default:
 		return fmt.Sprintf("%s: %s, confirmed %s against %s", p.Label, p.Shown(), p.ConfirmedOn, sourceOr(p.Source))
 	}
@@ -183,7 +201,7 @@ const (
 	WAIRFromMonthEnd = "the end of the month the accident or illness happened in"
 )
 
-// RiskClasses are the three classifications RA 11058 and DO 198-18 work in.
+// RiskClasses are the three classifications the standards work in.
 // The names are the standards'; which activities fall into which class is the
 // standards' own list and this tool does not reproduce it or guess at it. The
 // operator classifies their own establishment from their own copy and records
@@ -244,11 +262,16 @@ type BandTable struct {
 	Confirmed   bool   `json:"confirmed"`
 	ConfirmedOn Date   `json:"confirmedOn"`
 	ConfirmedBy string `json:"confirmedBy"`
+	// Order is the department order the table was read from; see orders.go.
+	Order Order `json:"order,omitempty"`
 }
+
+// WrongOrder reports a table confirmed against the replaced order.
+func (t BandTable) WrongOrder() bool { return t.Confirmed && t.Order != OrderCurrent }
 
 // Blocks reports whether anything derived from the table must be stamped
 // DRAFT.
-func (t BandTable) Blocks() bool { return len(t.Bands) == 0 || !t.Confirmed }
+func (t BandTable) Blocks() bool { return len(t.Bands) == 0 || !t.Confirmed || t.WrongOrder() }
 
 // MarshalJSON sends the table's own sentence out with it, for the same reason.
 func (t BandTable) MarshalJSON() ([]byte, error) {
@@ -267,6 +290,8 @@ func (t BandTable) Says() string {
 		return "Requirement table: EMPTY. No worker-count threshold has been recorded, so this tool cannot say what is required. That is not the same as nothing being required."
 	case !t.Confirmed:
 		return fmt.Sprintf("Requirement table: %d row(s) recorded, NOT CONFIRMED against the standard", len(t.Bands))
+	case t.WrongOrder():
+		return fmt.Sprintf("Requirement table: %d row(s), %s", len(t.Bands), wrongOrderSays(t.Order))
 	default:
 		return fmt.Sprintf("Requirement table: %d row(s), confirmed %s against %s", len(t.Bands), t.ConfirmedOn, sourceOr(t.Source))
 	}
@@ -385,6 +410,7 @@ func (p *Params) Set(key string, value int, choice, source string, confirmed boo
 			continue
 		}
 		item := &p.Items[i]
+		before := *item
 		if item.Unit == UnitChoice {
 			choice = strings.TrimSpace(choice)
 			if choice != "" && !containsFold(item.Choices, choice) {
@@ -409,6 +435,14 @@ func (p *Params) Set(key string, value int, choice, source string, confirmed boo
 		}
 		if confirmed && strings.TrimSpace(item.Source) == "" {
 			return fmt.Errorf("%s cannot be confirmed without saying where the figure was read", item.Label)
+		}
+		item.Order = ""
+		if item.Statutory && item.Recorded() {
+			item.Order = orderSaved(item.Source, before.Source, before.Order)
+		}
+		if item.Order == OrderCurrent {
+			before.keepFormer()
+			item.Former = before.Former
 		}
 		item.Confirmed = confirmed
 		item.ConfirmedBy = clip(confirmedBy, MaxTextLen)
@@ -478,7 +512,9 @@ func (p *Params) SetTable(bands []Band, source string, confirmed bool, confirmed
 		return fmt.Errorf("the requirement table cannot be confirmed without saying where it was read")
 	}
 	p.Table.Bands = cleaned
-	p.Table.Source = clip(source, MaxTextLen)
+	source = clip(source, MaxTextLen)
+	p.Table.Order = orderSaved(source, p.Table.Source, p.Table.Order)
+	p.Table.Source = source
 	p.Table.Confirmed = confirmed
 	p.Table.ConfirmedBy = clip(confirmedBy, MaxTextLen)
 	if confirmed {
@@ -511,12 +547,19 @@ func (p *Params) Normalise() {
 			want.Confirmed = have.Confirmed
 			want.ConfirmedOn = have.ConfirmedOn
 			want.ConfirmedBy = have.ConfirmedBy
+			want.Order = have.Order
+			want.Former = have.Former
 			if want.Unit == UnitChoice && !containsFold(want.Choices, want.Choice) {
 				want.Choice = ""
 				want.Confirmed = false
 			}
 			if !want.Recorded() {
 				want.Confirmed = false
+			}
+			// A file from before 22 December 2026 does not say which order a
+			// figure was read from. That version pointed at DO 198-18.
+			if want.Statutory && want.Recorded() && want.Order == "" {
+				want.Order = orderOf(want.Source, OrderFormer)
 			}
 		}
 		merged = append(merged, want)
@@ -527,6 +570,8 @@ func (p *Params) Normalise() {
 	}
 	if len(p.Table.Bands) == 0 {
 		p.Table.Confirmed = false
+	} else if p.Table.Order == "" {
+		p.Table.Order = orderOf(p.Table.Source, OrderFormer)
 	}
 }
 

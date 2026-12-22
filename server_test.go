@@ -190,7 +190,7 @@ func TestParameterRoundTripThroughTheAPI(t *testing.T) {
 	}
 
 	state := decode[stateResponse](t, do(t, server, "PUT", "/api/param", paramRequest{
-		Key: osh.KeyWAIRWindowDays, Value: 30, Source: "DO 198-18, my own copy", Confirmed: true, ConfirmedBy: "R. Cruz",
+		Key: osh.KeyWAIRWindowDays, Value: 30, Source: "DO 252-25, my own copy", Confirmed: true, ConfirmedBy: "R. Cruz",
 	}))
 	item, ok := state.Params.Find(osh.KeyWAIRWindowDays)
 	if !ok || item.Value != 30 || !item.Confirmed || item.ConfirmedOn.String() != "2026-03-01" {
@@ -342,7 +342,7 @@ func TestCrossingThroughTheAPI(t *testing.T) {
 			{MinWorkers: 1, MaxWorkers: 9, RiskClass: "low", SafetyOfficers: 1, TrainingTier: "worker orientation"},
 			{MinWorkers: 10, MaxWorkers: 50, RiskClass: "low", SafetyOfficers: 2, CommitteeMembers: 4, TrainingTier: "worker orientation, safety officer"},
 		},
-		Source: "DO 198-18, my own copy", Confirmed: true, ConfirmedBy: "R. Cruz",
+		Source: "DO 252-25, my own copy", Confirmed: true, ConfirmedBy: "R. Cruz",
 	}).Code; code != http.StatusOK {
 		t.Fatalf("status %d", code)
 	}

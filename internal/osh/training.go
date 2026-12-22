@@ -213,6 +213,9 @@ func hoursSays(cert Certificate, params Params) string {
 }
 
 func confirmNote(item Param) string {
+	if item.WrongOrder() {
+		return "That figure was " + wrongOrderSays(item.Order) + ", so this comparison is DRAFT."
+	}
 	if item.Confirmed {
 		return "That figure is confirmed against " + sourceOr(item.Source) + "."
 	}

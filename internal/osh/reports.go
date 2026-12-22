@@ -69,6 +69,8 @@ func (a Alert) Draft() bool { return a.Basis.Draft }
 // length gives a different deadline under the two, which is exactly why the
 // tool asks rather than assumes.
 func WAIRDeadline(accident Accident, asOf Date, params Params) Alert {
+	// The order in force on the day of the accident decides, not today's.
+	params = params.On(accident.OccurredOn)
 	days := params.Int(KeyWAIRWindowDays)
 	from := params.Str(KeyWAIRCountFrom)
 	windowParam, _ := params.Find(KeyWAIRWindowDays)
@@ -108,7 +110,7 @@ func WAIRDeadline(accident Accident, asOf Date, params Params) Alert {
 	alert.Due = AddDays(alert.From, days)
 
 	counted := fmt.Sprintf("%d days from %s (%s), which you recorded as %s",
-		days, alert.From, from, confirmWord(windowParam.Confirmed && fromParam.Confirmed))
+		days, alert.From, from, confirmWord(windowParam, fromParam))
 
 	switch {
 	case !accident.ReportedOn.Zero():
@@ -143,16 +145,25 @@ func plural(n int) string {
 	return "are"
 }
 
-func confirmWord(confirmed bool) string {
-	if confirmed {
-		return "confirmed against your own copy of the standard"
+func confirmWord(figures ...Param) string {
+	says := "confirmed against your own copy of the standard"
+	for _, figure := range figures {
+		if !figure.Confirmed {
+			return "NOT CONFIRMED against the standard, so this deadline is DRAFT"
+		}
+		if figure.WrongOrder() {
+			says = wrongOrderSays(figure.Order) + ", so this deadline is DRAFT"
+		}
 	}
-	return "NOT CONFIRMED against the standard, so this deadline is DRAFT"
+	return says
 }
 
 // AnnualReportAlert works out when the annual medical and exposure report
 // covering a year falls due.
 func AnnualReportAlert(year int, filedOn Date, asOf Date, params Params) Alert {
+	// shortcut: the order is picked at the start of the year the report falls due
+	// in, so one for 2024 due after 16 May 2025 uses the older figure.
+	params = params.On(NewDate(year+1, 1, 1))
 	month := params.Int(KeyAnnualReportMonth)
 	day := params.Int(KeyAnnualReportDay)
 	monthParam, _ := params.Find(KeyAnnualReportMonth)
@@ -178,7 +189,7 @@ func AnnualReportAlert(year int, filedOn Date, asOf Date, params Params) Alert {
 		due.Day = day
 	}
 	alert.Due = due
-	counted := fmt.Sprintf("the due date of %s, which you recorded as %s", due, confirmWord(monthParam.Confirmed && dayParam.Confirmed))
+	counted := fmt.Sprintf("the due date of %s, which you recorded as %s", due, confirmWord(monthParam, dayParam))
 
 	switch {
 	case !filedOn.Zero():
@@ -242,7 +253,7 @@ func CommitteeAlert(meetings []Meeting, asOf Date, params Params) Alert {
 		return alert
 	}
 	alert.Due = AddDays(last.HeldOn, interval)
-	counted := fmt.Sprintf("a %d-day gap, which you recorded as %s", interval, confirmWord(intervalParam.Confirmed))
+	counted := fmt.Sprintf("a %d-day gap, which you recorded as %s", interval, confirmWord(intervalParam))
 	switch {
 	case alert.Due.Before(asOf):
 		alert.Level = LevelOverdue
@@ -282,13 +293,13 @@ func MedicalAlerts(workers []Worker, asOf Date, params Params) []Alert {
 		case !due.Zero() && due.Before(asOf):
 			alert.Level = LevelOverdue
 			alert.Days = DaysBetween(due, asOf)
-			alert.Says = fmt.Sprintf("Worker %s: %s, on %s.", w.Code, says, confirmWord(intervalParam.Confirmed))
+			alert.Says = fmt.Sprintf("Worker %s: %s, on %s.", w.Code, says, confirmWord(intervalParam))
 		default:
 			alert.Level = LevelDue
 			if !due.Zero() {
 				alert.Days = DaysBetween(asOf, due)
 			}
-			alert.Says = fmt.Sprintf("Worker %s: %s, on %s.", w.Code, says, confirmWord(intervalParam.Confirmed))
+			alert.Says = fmt.Sprintf("Worker %s: %s, on %s.", w.Code, says, confirmWord(intervalParam))
 		}
 		out = append(out, alert)
 	}
@@ -409,7 +420,7 @@ func BuildAlertBoard(reg *Register, asOf Date) AlertBoard {
 		board.Headline = fmt.Sprintf("%d coming up, %d recorded as done. Worked out from the records in this tool; anything not entered cannot appear here.", board.Due, board.Done)
 	}
 	if board.Draft > 0 {
-		board.Headline += fmt.Sprintf(" %d of these rest on a figure that has not been confirmed against the standard and are stamped DRAFT.", board.Draft)
+		board.Headline += fmt.Sprintf(" %d of these rest on a figure that has not been confirmed against the rules in force and are stamped DRAFT.", board.Draft)
 	}
 	return board
 }

@@ -125,7 +125,7 @@ func TestTemplateIsReadyOnlyWhenEverySectionIsWrittenAndSourced(t *testing.T) {
 	for _, section := range NewProgramTemplate() {
 		section.Content = "the shop's own words for " + section.Heading
 		section.Sourced = true
-		section.Source = "my own copy of DO 198-18"
+		section.Source = "my own copy of DO 252-25"
 		if err := program.Put(section); err != nil {
 			t.Fatal(err)
 		}

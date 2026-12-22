@@ -1,4 +1,4 @@
-# DOLE OSH Compliance Pack (RA 11058 / DO 198-18)
+# DOLE OSH Compliance Pack (RA 11058 / DO 252-25)
 
 A working pack for a small Philippine manufacturer or fabrication shop that has to meet
 DOLE occupational safety and health standards: what the shop's worker count and risk
@@ -15,7 +15,7 @@ and small businesses.
 > ## Read this before you read anything else
 >
 > **This tool states no figure from the standards.** Republic Act No. 11058 and DOLE
-> Department Order No. 198, Series of 2018 are real instruments and this tool names them.
+> Department Order No. 252, Series of 2025 are real instruments and this tool names them.
 > It does not state their numbers — not a worker-count threshold, not a training-hour
 > figure, not a reporting window, not a penalty amount, not a per-day fine, not a section
 > or rule number. Every figure ships **blank and unconfirmed**. You read it off your own
@@ -32,7 +32,7 @@ and small businesses.
 
 ## What it does
 
-**Works out the requirement set from your own thresholds.** RA 11058 and DO 198-18 scale
+**Works out the requirement set from your own thresholds.** RA 11058 and DO 252-25 scale
 what a workplace must have by how many workers it has and how its activities are
 classified for risk: how many safety officers, how many first-aiders, who sits on the OSH
 committee, which training tier each of them holds. You enter the requirement table from
@@ -100,7 +100,7 @@ board, because that is the state most easily mistaken for fine.
 
 ## The OSH programme: a template, not a document
 
-RA 11058 and DO 198-18 require a written OSH programme and they specify what it has to
+RA 11058 and DO 252-25 require a written OSH programme and they specify what it has to
 contain. **This tool does not hold that list and will not guess at it.**
 
 A document generated from a list the tool made up would look finished — headings, the
@@ -139,14 +139,25 @@ the requirements are usually learned at an inspection or after an accident.
 | Instrument | What this tool does with it | What it does NOT do |
 |---|---|---|
 | **Republic Act No. 11058** — An Act Strengthening Compliance with Occupational Safety and Health Standards | Named throughout. Its structure drives what the tool tracks: safety officers, an OSH committee with minutes, a written OSH programme, mandatory training, periodic risk assessment, and the mandated reports. | States **no** section number, **no** penalty amount and **no** per-day fine. |
-| **DOLE Department Order No. 198, Series of 2018** — the implementing rules and regulations of RA 11058 | Named throughout. The requirement table, the training tiers and the reporting windows are the shapes it sets; **you** supply the figures from your own copy. | States **no** rule number, **no** threshold, **no** training-hour figure and **no** reporting deadline. |
+| **DOLE Department Order No. 252, Series of 2025** — the revised implementing rules and regulations of RA 11058, [in force since 16 May 2025](https://leglobal.law/2025/06/24/philippines-stricter-rules-safer-workplaces-tightening-of-occupational-safety-and-health-standards-under-do-252-25-or-the-revised-implementing-rules-and-regulations-of-r-a-no-11058/) in place of Department Order No. 198, Series of 2018 | Named throughout. The requirement table, the training tiers and the reporting windows are the shapes it sets; **you** supply the figures from your own copy. | States **no** rule number, **no** threshold, **no** training-hour figure and **no** reporting deadline. |
 | **Risk classification (low / medium / high)** | The three classification names the standards work in. The tool keys the requirement table off your classification. | Holds **no** list of which activities fall in which class and does **not** classify your establishment. You classify it from the standard's own list and record where you read it. |
 | **Work Accident/Illness Report (WAIR)** | Named. The filing deadline is computed from the window length and count-from day you recorded, and every alert names both. | Invents **no** window length, **no** starting day and **no** form layout. |
 | **Annual medical and exposure report** | Named. The due date is computed from the month and day you recorded. | Invents **no** due date. |
+| **DOLE Labor Advisory No. 03, Series of 2026** — online filing of the Construction Safety and Health Program (CSHP), [announced March 2026](https://newswav.com/article/dole-streamlines-construction-safety-compliance-with-online-filing-A2603_3LCFZ4) | A note on the programme screen and in the programme document: a shop that also builds or installs on a site files a CSHP online with DOLE, free, before any construction starts, then prints it, briefs the workers and posts it. | Does **not** write or file a CSHP. The two reports we read name different portals (`reports.dole.gov.ph` and [`cshp.dole.gov.ph`](https://www.dailyguardian.com.ph/blog/dole-takes-construction-safety-applications-online)), so ask your DOLE regional office which one to use. |
 
 Every figure in the table above that the tool uses lives in **one file**,
 `internal/osh/params.go`, with its own source note and confirmation. There is no second
 copy anywhere, including in the interface.
+
+## If you used this tool before 22 December 2026
+
+It told you to read your figures off DO 198-18, which DO 252-25 had replaced on 16 May 2025. We have
+not seen a list of which figures changed, so the tool does not say. Your records open unchanged. The tool
+lists each figure, requirement table, risk classification and programme section you had confirmed, and
+stamps what rests on it **DRAFT** until you check it against DO 252-25. If it is the same, one button
+records that. If it is different, type the new one in: the old figure is kept, and an accident
+before 16 May 2025 is still measured against it. A citation that already names 252 is not
+asked about. The figures export has one new column, at the end: `read from`.
 
 ## Install & run
 
@@ -173,7 +184,7 @@ Then open <http://127.0.0.1:20606/>. It binds to the loopback address, so it is 
 reachable from your network unless you deliberately change `-addr`.
 
 **Start on the Figures and thresholds screen.** Open your own copy of RA 11058 and
-DO 198-18, read the numbers off it, type them in, and record where you read each one.
+DO 252-25, read the numbers off it, type them in, and record where you read each one.
 Until you do, the tool will keep telling you it cannot say what is required of you. That
 is not a bug to be worked around.
 
@@ -211,7 +222,7 @@ a worker code and, inside the tool, to a name.
 
 ## Scope and accuracy — what it does NOT do
 
-- **It does not tell you what RA 11058 or DO 198-18 require.** It does the arithmetic on
+- **It does not tell you what RA 11058 or DO 252-25 require.** It does the arithmetic on
   figures you supplied from your own copy. Nothing in this repository is a statement of
   what the standards say.
 - **It does not make anyone compliant, certified or eligible**, and it cannot. No output

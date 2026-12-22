@@ -11,7 +11,7 @@ import (
 // This tool does NOT generate a company OSH programme. It will not, and the
 // reason matters more than the feature.
 //
-// RA 11058 and DO 198-18 require a written OSH programme and they specify what
+// RA 11058 and DO 252-25 require a written OSH programme and they specify what
 // it has to contain. This tool does not hold that list. A document produced
 // from a list this tool made up would look finished — headings, sections, the
 // shop's name at the top — and would be missing whatever the standard requires
@@ -41,7 +41,7 @@ const TemplateBanner = "THIS IS NOT A DOLE-PRESCRIBED FORM.\n" +
 	"that list and will not guess at it.\n" +
 	"\n" +
 	"Before you rely on this document, at an inspection or anywhere else: open your own copy of\n" +
-	"RA 11058 and DO 198-18, read what the programme is required to contain, add every section\n" +
+	"RA 11058 and DO 252-25, read what the programme is required to contain, add every section\n" +
 	"this outline is missing, and mark each section SOURCED against the provision you read it in.\n" +
 	"A section still marked UNVERIFIED has been checked against nothing."
 
@@ -67,7 +67,13 @@ type Section struct {
 	// Custom marks a section the operator added, as against one this tool
 	// shipped. A custom section carries no suggestion from this tool at all.
 	Custom bool `json:"custom"`
+	// Order is the department order the section was checked against; see
+	// orders.go.
+	Order Order `json:"order,omitempty"`
 }
+
+// WrongOrder reports a section checked against the replaced order only.
+func (s Section) WrongOrder() bool { return s.Sourced && !s.NotApplicable && s.Order != OrderCurrent }
 
 // Presence is the three-way state of this section.
 func (s Section) Presence() Presence {
@@ -86,6 +92,8 @@ func (s Section) Mark() string {
 	switch {
 	case s.NotApplicable:
 		return "NOT APPLICABLE"
+	case s.WrongOrder():
+		return "CHECK AGAIN"
 	case s.Sourced:
 		return "SOURCED"
 	default:
@@ -123,7 +131,7 @@ func (s *Section) Validate() error {
 // unverified, every one of them empty.
 //
 // Nothing in this list is claimed to be a required content of an OSH programme
-// under RA 11058 or DO 198-18. It is a starting outline for an operator who
+// under RA 11058 or DO 252-25. It is a starting outline for an operator who
 // would otherwise face a blank page.
 func NewProgramTemplate() []Section {
 	outline := []struct{ key, heading, guidance string }{
@@ -191,6 +199,10 @@ func (p *Program) Put(section Section) error {
 	if _, index, ok := p.Find(section.Key); ok {
 		// A shipped section keeps its Custom flag and its guidance; the
 		// operator edits the content, the heading and the marks.
+		section.Order = ""
+		if section.Sourced {
+			section.Order = orderSaved(section.Source, p.Sections[index].Source, p.Sections[index].Order)
+		}
 		section.Custom = p.Sections[index].Custom
 		if !section.Custom && strings.TrimSpace(section.Guidance) == "" {
 			section.Guidance = p.Sections[index].Guidance
@@ -202,6 +214,10 @@ func (p *Program) Put(section Section) error {
 		return fmt.Errorf("the template holds %d sections, which is this tool's limit", MaxSections)
 	}
 	section.Custom = true
+	section.Order = ""
+	if section.Sourced {
+		section.Order = orderSaved(section.Source, "", "")
+	}
 	p.Sections = append(p.Sections, section)
 	return nil
 }
@@ -226,7 +242,7 @@ func (p *Program) Remove(key string) error {
 type ProgramStatus struct {
 	Tally Tally `json:"tally"`
 	// Unverified counts written sections nobody has checked against the
-	// standard.
+	// standard, or that were checked only against the order it replaced.
 	Unverified int `json:"unverified"`
 	// Sourced counts written sections checked against a named provision.
 	Sourced  int    `json:"sourced"`
@@ -245,7 +261,7 @@ func (p Program) Status() ProgramStatus {
 		if section.Presence() != Recorded {
 			continue
 		}
-		if section.Sourced {
+		if section.Sourced && !section.WrongOrder() {
 			status.Sourced++
 		} else {
 			status.Unverified++
@@ -264,9 +280,9 @@ func (p Program) Status() ProgramStatus {
 		status.Ready = true
 	}
 	if status.Ready {
-		status.Says += " Every section carries a provision you recorded against it. That is this tool's whole test, and it is not a finding that the programme is complete or that it satisfies the standard — only you and your own copy of RA 11058 and DO 198-18 can say that."
+		status.Says += " Every section carries a provision you recorded against it. That is this tool's whole test, and it is not a finding that the programme is complete or that it satisfies the standard — only you and your own copy of RA 11058 and DO 252-25 can say that."
 	} else {
-		status.Says += fmt.Sprintf(" %d written section(s) have been checked against nothing. A section marked UNVERIFIED is this tool's own suggestion and no more.", status.Unverified)
+		status.Says += fmt.Sprintf(" %d written section(s) have not been checked against the rules in force. A section marked UNVERIFIED is this tool's own suggestion and no more.", status.Unverified)
 	}
 	return status
 }
@@ -329,14 +345,22 @@ func (p Program) Render(asOf Date) string {
 			if section.Sourced {
 				line("")
 				line("  Checked against: " + section.Source)
+				if section.WrongOrder() {
+					line("  *** " + strings.ToUpper(wrongOrderSays(section.Order)) + ". ***")
+				}
 			} else {
 				line("")
 				line("  *** UNVERIFIED — this section has not been checked against any provision of")
-				line("      RA 11058 or DO 198-18. ***")
+				line("      RA 11058 or DO 252-25. ***")
 			}
 		}
 		out.WriteByte('\n')
 	}
+
+	line("CONSTRUCTION OR INSTALLATION WORK")
+	line(strings.Repeat("-", 84))
+	line("  " + CSHPNote)
+	out.WriteByte('\n')
 
 	rule()
 	line("END OF TEMPLATE. Signed copies, the hazard register, training certificates, committee")
@@ -390,6 +414,11 @@ func NormaliseProgram(p *Program) {
 		}
 		if strings.TrimSpace(p.Sections[i].Content) == "" {
 			p.Sections[i].Sourced = false
+		}
+		if !p.Sections[i].Sourced {
+			p.Sections[i].Order = ""
+		} else if p.Sections[i].Order == "" {
+			p.Sections[i].Order = orderOf(p.Sections[i].Source, OrderFormer)
 		}
 	}
 	sort.SliceStable(p.Sections, func(i, j int) bool {

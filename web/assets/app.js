@@ -9,7 +9,7 @@
  * a worker's name, an accident account and a programme section are whatever the
  * operator typed, and they go into the page as text and never as markup.
  *
- * Every <option> is given an explicit value. A placeholder that submits its own
+ * Every option is given an explicit value. A placeholder that submits its own
  * label text has already bitten this catalogue twice. */
 (function () {
   "use strict";
@@ -207,6 +207,7 @@
     overview.unconfirmed.forEach(function (item) {
       list.appendChild(el("li", null, item.says));
     });
+    if (state && isOutdated("table", "")) list.appendChild(el("li", null, state.params.table.says));
     if (state && state.params.table && (!state.params.table.confirmed || state.params.table.bands.length === 0)) {
       list.appendChild(el("li", null, state.params.table.bands.length === 0
         ? "Requirement table: EMPTY. No worker-count threshold recorded, so this tool cannot say what is required."
@@ -660,6 +661,7 @@
 
   function drawProgramme() {
     byId("programme-banner").textContent = state.banner;
+    byId("cshp-note").textContent = state.cshpNote;
     byId("es-name").value = state.establishment.name || "";
     byId("es-address").value = state.establishment.address || "";
     byId("es-risk-source").value = state.establishment.riskSource || "";
@@ -678,7 +680,7 @@
   function sectionEditor(section) {
     var card = el("div", "section-edit");
     var head = el("h4", null, section.heading);
-    head.appendChild(chip(section.notApplicable ? "notapplicable" : (section.sourced ? "recorded" : "notrecorded"), section.notApplicable ? "NOT APPLICABLE" : (section.sourced ? "SOURCED" : "UNVERIFIED")));
+    head.appendChild(chip(section.notApplicable ? "notapplicable" : (section.sourced && !isOutdated("section", section.key) ? "recorded" : "notrecorded"), section.notApplicable ? "NOT APPLICABLE" : (isOutdated("section", section.key) ? "CHECK AGAIN" : (section.sourced ? "SOURCED" : "UNVERIFIED"))));
     if (section.custom) head.appendChild(chip("notapplicable", "your own section"));
     card.appendChild(head);
     if (section.guidance) card.appendChild(el("p", "guide", "What this tool suggests it covers — a prompt from this tool, not a requirement from the standard: " + section.guidance));
@@ -696,6 +698,7 @@
     var source = el("input");
     source.value = section.source || "";
     source.maxLength = 2000;
+    source.setAttribute("aria-label", "Which provision you checked this against: " + section.heading);
     sourceWrap.appendChild(source);
     sourceField.appendChild(sourceWrap);
     grid.appendChild(sourceField);
@@ -708,6 +711,7 @@
     naReason.value = section.naReason || "";
     naReason.maxLength = 2000;
     naReason.placeholder = "Why it does not apply to this establishment";
+    naReason.setAttribute("aria-label", "Why it does not apply: " + section.heading);
     naWrap.appendChild(naReason);
     naField.appendChild(naWrap);
     grid.appendChild(naField);
@@ -808,8 +812,8 @@
     var card = el("div", "figure");
     var recorded = item.unit === "choice" ? !!item.choice : item.value > 0;
     var head = el("h4", null, item.label);
-    head.appendChild(chip(item.confirmed ? "recorded" : (item.statutory ? "notrecorded" : "notapplicable"),
-      item.confirmed ? "confirmed" : (item.statutory ? (recorded ? "UNCONFIRMED" : "NOT RECORDED") : "this tool's own")));
+    head.appendChild(chip(item.confirmed && !item.outdated ? "recorded" : (item.statutory ? "notrecorded" : "notapplicable"),
+      item.outdated ? "CHECK AGAIN" : item.confirmed ? "confirmed" : (item.statutory ? (recorded ? "UNCONFIRMED" : "NOT RECORDED") : "this tool's own")));
     card.appendChild(head);
     card.appendChild(el("p", "why", item.why));
 
@@ -832,6 +836,7 @@
       input.step = "1";
       input.value = item.value || 0;
     }
+    input.setAttribute("aria-label", item.label);
     valueWrap.appendChild(input);
     valueField.appendChild(valueWrap);
     grid.appendChild(valueField);
@@ -842,7 +847,8 @@
     var source = el("input");
     source.value = item.source || "";
     source.maxLength = 2000;
-    source.placeholder = item.statutory ? "e.g. DO 198-18, my printed copy from the regional office, page 9" : "";
+    source.placeholder = item.statutory ? "e.g. DO 252-25, my printed copy from the regional office, page 9" : "";
+    source.setAttribute("aria-label", "Where you read it: " + item.label);
     sourceWrap.appendChild(source);
     sourceField.appendChild(sourceWrap);
     grid.appendChild(sourceField);
@@ -853,6 +859,7 @@
     var by = el("input");
     by.value = item.confirmedBy || "";
     by.maxLength = 200;
+    by.setAttribute("aria-label", "Confirmed by: " + item.label);
     byWrap.appendChild(by);
     byField.appendChild(byWrap);
     grid.appendChild(byField);
@@ -918,6 +925,7 @@
         field.addEventListener("change", function () {
           tableRows[index][pair[0]] = pair[1] === "number" ? (Number(field.value) || 0) : field.value;
         });
+        field.setAttribute("aria-label", pair[0] + ", row " + (index + 1));
         td.appendChild(field);
         tr.appendChild(td);
       });
@@ -949,6 +957,40 @@
     }).then(reload).then(function () { flash("Requirement table saved.", "ok"); }).catch(fail);
   });
 
+  /* ---------- read from the replaced department order ---------- */
+
+  function isOutdated(kind, key) {
+    return state.outdated.some(function (item) { return item.kind === kind && item.key === key; });
+  }
+
+  /* DO 252-25 replaced DO 198-18 on 16 May 2025. This tool does not know which
+     figures changed, so it lists what was confirmed against the old order and
+     changes nothing until somebody has looked. */
+  function drawOutdated() {
+    var bar = byId("outdated");
+    clear(bar);
+    bar.hidden = state.outdated.length === 0;
+    if (bar.hidden) return;
+    bar.appendChild(el("p", "d-head", "Check again: read from rules that have been replaced"));
+    bar.appendChild(el("p", null, "DO 252-25 replaced DO 198-18 on 16 May 2025. This tool still pointed you to DO 198-18 until 22 December 2026. " +
+      "What you saved below is unchanged, but answers that rest on it are marked DRAFT until you check it against DO 252-25. " +
+      "If it is the same there, press the button. If it is different, type the new one in on its own screen; accidents before 16 May 2025 keep the old filing window."));
+    var list = el("ul", "d-list");
+    state.outdated.forEach(function (item) {
+      var line = el("li", null, item.what + " (you read it in: " + (item.source || "not written down") + ")");
+      var button = el("button", "btn ghost", "I checked DO 252-25: it is the same");
+      button.type = "button";
+      button.setAttribute("aria-label", "I checked DO 252-25 and this is the same: " + item.what);
+      button.addEventListener("click", function () {
+        api("POST", "/api/check-again", { kind: item.kind, key: item.key }).then(reload)
+          .then(function () { flash("Recorded as checked against DO 252-25: " + item.what + ".", "ok"); }).catch(fail);
+      });
+      line.appendChild(button);
+      list.appendChild(line);
+    });
+    bar.appendChild(list);
+  }
+
   /* ---------- wiring ---------- */
 
   function draw() {
@@ -968,6 +1010,7 @@
       byId("data-file").textContent = payload.dataFile;
       byId("data-file-foot").textContent = payload.dataFile;
       byId("acts").textContent = payload.acts.join(" and ");
+      drawOutdated();
       if (!byId("asof").value) byId("asof").value = payload.today;
       if (!byId("an-year").value) byId("an-year").value = Number(payload.today.slice(0, 4)) - 1;
 

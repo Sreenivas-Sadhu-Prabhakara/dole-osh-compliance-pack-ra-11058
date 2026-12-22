@@ -8,7 +8,7 @@ import (
 // The requirement set is the whole point of the pack and it is also the most
 // dangerous thing in it.
 //
-// RA 11058 and DO 198-18 scale what a workplace must have by how many workers
+// RA 11058 and DO 252-25 scale what a workplace must have by how many workers
 // it has and how its activities are classified for risk: how many safety
 // officers, how many first-aiders, who sits on the OSH committee, which
 // training tier each of them must hold. Those numbers live in the standards.
@@ -172,7 +172,7 @@ func Requirements(workers []Worker, riskClass string, asOf Date, params Params) 
 		out.Headline = fmt.Sprintf("The counts on the register meet the row you recorded for %d worker(s) at %s risk.", head.Active, riskClass)
 	}
 	if out.Basis.Draft {
-		out.Headline = "DRAFT — " + out.Headline + " Every figure behind it is still unconfirmed, so this is not a requirement list anyone should act on."
+		out.Headline = "DRAFT — " + out.Headline + " At least one figure behind it is unconfirmed or was read from rules since replaced, so this is not a requirement list anyone should act on."
 	}
 	return out
 }
