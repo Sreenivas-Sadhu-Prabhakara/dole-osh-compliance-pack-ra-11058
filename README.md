@@ -90,18 +90,26 @@ mutable current state.
 
 **Works out the deadlines, and says when it cannot.** The WAIR filing deadline comes from
 two parameters that are yours: how many days the window runs, and whether it counts from
-the day the accident happened or from the end of that month. With either missing, the row
+the day the accident happened or from the end of that month. The figure read from the order in
+force on the day of the accident is used, and the row names that order. With either missing, the row
 reads **"THE FILING DEADLINE CANNOT BE WORKED OUT ... this is not a finding that no report
 is due"**. Every alert names the parameter its deadline came from and whether that
 parameter has been confirmed. Rows the tool cannot answer sort to the **top** of the
 board, because that is the state most easily mistaken for fine.
+
+DO 252-25 also wants a WAIR every month, even when nothing happened, and it wants DOLE told
+of an accident within hours, before any written report. **The tool tracks neither.** It says
+so on the Deadlines screen and beside each injury, death or dangerous occurrence not yet reported.
 
 **Carries an OSH programme template — not a generated programme.** See below.
 
 ## The OSH programme: a template, not a document
 
 RA 11058 and DO 252-25 require a written OSH programme and they specify what it has to
-contain. **This tool does not hold that list and will not guess at it.**
+contain. **This tool does not hold that list and will not guess at it.** DO 252-25 comes with
+programme templates of its own, Annex A for a micro establishment and Annex B for a small,
+medium or large one. Your programme has to follow that template and be submitted to DOLE,
+with a copy kept at the workplace. Use this tool to prepare it.
 
 A document generated from a list the tool made up would look finished — headings, the
 shop's name at the top, a tidy completion bar — and would be missing whatever the standard
@@ -139,11 +147,11 @@ the requirements are usually learned at an inspection or after an accident.
 | Instrument | What this tool does with it | What it does NOT do |
 |---|---|---|
 | **Republic Act No. 11058** — An Act Strengthening Compliance with Occupational Safety and Health Standards | Named throughout. Its structure drives what the tool tracks: safety officers, an OSH committee with minutes, a written OSH programme, mandatory training, periodic risk assessment, and the mandated reports. | States **no** section number, **no** penalty amount and **no** per-day fine. |
-| **DOLE Department Order No. 252, Series of 2025** — the revised implementing rules and regulations of RA 11058, [in force since 16 May 2025](https://leglobal.law/2025/06/24/philippines-stricter-rules-safer-workplaces-tightening-of-occupational-safety-and-health-standards-under-do-252-25-or-the-revised-implementing-rules-and-regulations-of-r-a-no-11058/) in place of Department Order No. 198, Series of 2018 | Named throughout. The requirement table, the training tiers and the reporting windows are the shapes it sets; **you** supply the figures from your own copy. | States **no** rule number, **no** threshold, **no** training-hour figure and **no** reporting deadline. |
+| **DOLE Department Order No. 252, Series of 2025** — the revised implementing rules and regulations of RA 11058, [in force since 16 May 2025](https://leglobal.law/2025/06/24/philippines-stricter-rules-safer-workplaces-tightening-of-occupational-safety-and-health-standards-under-do-252-25-or-the-revised-implementing-rules-and-regulations-of-r-a-no-11058/) in place of Department Order No. 198, Series of 2018. [Scan of the whole order](https://www.alburolaw.com/department-order-no-252-25-revised-implementing-rules-and-regulations-of-republic-act-no-1058-entitled-an-act-strengthening-compliance-with-occupational-safety-and-health-standards-and-providing/) | Named throughout. The requirement table, the training tiers and the reporting windows are the shapes it sets; **you** supply the figures from your own copy. The order sets them trade by trade; a trade with no section of its own uses the one for other establishments of its size. It counts contractors' workers too. | States **no** rule number, **no** threshold, **no** training-hour figure and **no** reporting deadline. The requirement table has no column for the nurse, dentist, physician and clinic the order asks for from certain sizes. |
 | **Risk classification (low / medium / high)** | The three classification names the standards work in. The tool keys the requirement table off your classification. | Holds **no** list of which activities fall in which class and does **not** classify your establishment. You classify it from the standard's own list and record where you read it. |
-| **Work Accident/Illness Report (WAIR)** | Named. The filing deadline is computed from the window length and count-from day you recorded, and every alert names both. | Invents **no** window length, **no** starting day and **no** form layout. |
-| **Annual medical and exposure report** | Named. The due date is computed from the month and day you recorded. | Invents **no** due date. |
-| **DOLE Labor Advisory No. 03, Series of 2026** — online filing of the Construction Safety and Health Program (CSHP), [announced March 2026](https://newswav.com/article/dole-streamlines-construction-safety-compliance-with-online-filing-A2603_3LCFZ4) | A note on the programme screen and in the programme document: a shop that also builds or installs on a site files a CSHP online with DOLE, free, before any construction starts, then prints it, briefs the workers and posts it. | Does **not** write or file a CSHP. The two reports we read name different portals (`reports.dole.gov.ph` and [`cshp.dole.gov.ph`](https://www.dailyguardian.com.ph/blog/dole-takes-construction-safety-applications-online)), so ask your DOLE regional office which one to use. |
+| **Work Accident/Illness Report (WAIR)** | Named. The filing deadline is computed from the window length and count-from day you recorded, and every alert names both. | Invents **no** window length, **no** starting day and **no** form layout. Does **not** track the monthly WAIR or the first notice of an accident. |
+| **Annual medical report and annual exposure data** | Named. Two reports, and DO 252-25 gives each its own due day. The tool keeps one date for both, computed from the month and day you recorded: use the earlier one. | Invents **no** due date. |
+| **DOLE Labor Advisory No. 03, Series of 2026** — online filing of the Construction Safety and Health Program (CSHP), [announced March 2026](https://newswav.com/article/dole-streamlines-construction-safety-compliance-with-online-filing-A2603_3LCFZ4) | A note on the programme screen and in the programme document: a shop that also builds or installs on a site files a CSHP online with DOLE, free, before any construction starts, then prints it, briefs the workers and posts it. | Does **not** write or file a CSHP. The two news reports we read name different portals for this (`reports.dole.gov.ph`, which DO 252-25 names for the accident and annual reports, and [`cshp.dole.gov.ph`](https://www.dailyguardian.com.ph/blog/dole-takes-construction-safety-applications-online)), so ask your DOLE regional office which one to use. |
 
 Every figure in the table above that the tool uses lives in **one file**,
 `internal/osh/params.go`, with its own source note and confirmation. There is no second
@@ -152,11 +160,12 @@ copy anywhere, including in the interface.
 ## If you used this tool before 22 December 2026
 
 It told you to read your figures off DO 198-18, which DO 252-25 had replaced on 16 May 2025. We have
-not seen a list of which figures changed, so the tool does not say. Your records open unchanged. The tool
+not compared the two orders figure by figure, so the tool does not say which changed. Your records open unchanged. The tool
 lists each figure, requirement table, risk classification and programme section you had confirmed, and
 stamps what rests on it **DRAFT** until you check it against DO 252-25. If it is the same, one button
 records that. If it is different, type the new one in: the old figure is kept, and an accident
-before 16 May 2025 is still measured against it. A citation that already names 252 is not
+before 16 May 2025 is still measured against it. DO 252-25 does not say which window applies to
+an earlier accident reported later; that is this tool's reading. A citation that already names 252 is not
 asked about. The figures export has one new column, at the end: `read from`.
 
 ## Install & run

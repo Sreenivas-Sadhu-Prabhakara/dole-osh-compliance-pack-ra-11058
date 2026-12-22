@@ -328,7 +328,7 @@ func NewParams() Params {
 			{
 				Key: KeyWAIRWindowDays, Label: "Window to file a Work Accident/Illness Report (WAIR)", Unit: UnitDays,
 				Statutory: true,
-				Why:       "Works out the filing deadline for every accident on the register.",
+				Why:       "Works out the filing deadline for every accident on the register. It is not the only report in DO 252-25: see the note on the Deadlines screen.",
 			},
 			{
 				Key: KeyWAIRCountFrom, Label: "The WAIR window counts from", Unit: UnitChoice,
@@ -337,14 +337,14 @@ func NewParams() Params {
 				Why:       "Decides which day the filing clock starts on. A window of the same length gives a different deadline depending on this.",
 			},
 			{
-				Key: KeyAnnualReportMonth, Label: "Annual medical/exposure report due month", Unit: UnitMonth,
+				Key: KeyAnnualReportMonth, Label: "Annual medical/exposure report due month (the earlier of the two)", Unit: UnitMonth,
 				Statutory: true,
-				Why:       "Works out when the annual report covering the previous year falls due.",
+				Why:       "Works out when the annual reports covering the previous year fall due. DO 252-25 gives the medical report and the exposure data report a day each: record the earlier one, and file both by then.",
 			},
 			{
-				Key: KeyAnnualReportDay, Label: "Annual medical/exposure report due day of month", Unit: UnitDayOfMo,
+				Key: KeyAnnualReportDay, Label: "Annual medical/exposure report due day of month (the earlier of the two)", Unit: UnitDayOfMo,
 				Statutory: true,
-				Why:       "The day in that month the annual report falls due.",
+				Why:       "The day in that month the earlier of the two annual reports falls due.",
 			},
 			{
 				Key: KeyCommitteeIntervalDay, Label: "Longest gap between OSH committee meetings", Unit: UnitDays,
@@ -409,8 +409,10 @@ func (p *Params) Set(key string, value int, choice, source string, confirmed boo
 		if p.Items[i].Key != key {
 			continue
 		}
-		item := &p.Items[i]
-		before := *item
+		// Worked on a copy: a refused figure must not stay behind and be saved
+		// with the next thing.
+		item := p.Items[i]
+		before := item
 		if item.Unit == UnitChoice {
 			choice = strings.TrimSpace(choice)
 			if choice != "" && !containsFold(item.Choices, choice) {
@@ -452,6 +454,7 @@ func (p *Params) Set(key string, value int, choice, source string, confirmed boo
 			item.ConfirmedOn = Date{}
 			item.ConfirmedBy = ""
 		}
+		p.Items[i] = item
 		return nil
 	}
 	return fmt.Errorf("%q is not a figure this tool keeps", key)

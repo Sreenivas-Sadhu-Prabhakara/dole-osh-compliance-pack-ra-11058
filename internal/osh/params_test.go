@@ -347,3 +347,17 @@ func TestHeadcountSentenceTravelsInTheJSON(t *testing.T) {
 		t.Errorf("the warning must reach the interface, got %s", raw)
 	}
 }
+
+func TestARefusedFigureLeavesNothingBehind(t *testing.T) {
+	params, on := NewParams(), MustParseDate("2026-12-22")
+	if err := params.Set(KeyWAIRWindowDays, 30, "", "DO 252-25, Annex B", true, "R. Cruz", on); err != nil {
+		t.Fatal(err)
+	}
+	before, _ := params.Find(KeyWAIRWindowDays)
+	if err := params.Set(KeyWAIRWindowDays, 7, "", "", true, "R. Cruz", on); err == nil {
+		t.Fatal("a figure was confirmed with no source")
+	}
+	if after, _ := params.Find(KeyWAIRWindowDays); after.Value != before.Value || after.Source != before.Source {
+		t.Errorf("the refused figure stayed: %d, %q", after.Value, after.Source)
+	}
+}

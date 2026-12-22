@@ -15,6 +15,11 @@ import (
 //
 // This tool does not know which figures 252-25 changed, and does not say.
 //
+// Text of the order (scan, 110 pages): https://www.alburolaw.com/department-order-no-252-25-revised-implementing-rules-and-regulations-of-republic-act-no-1058-entitled-an-act-strengthening-compliance-with-occupational-safety-and-health-standards-and-providing/
+// Section 49 supersedes DO 198-18. Section 50 starts the new rules fifteen days
+// after publication in two newspapers, and gives no date. Section 47 applies
+// them to pending inspections and cases; it says nothing about reports on
+// earlier accidents, so measuring those by the old window is this tool's reading.
 // Effective date: https://leglobal.law/2025/06/24/philippines-stricter-rules-safer-workplaces-tightening-of-occupational-safety-and-health-standards-under-do-252-25-or-the-revised-implementing-rules-and-regulations-of-r-a-no-11058/
 
 // Order names the implementing rules a figure was read from.

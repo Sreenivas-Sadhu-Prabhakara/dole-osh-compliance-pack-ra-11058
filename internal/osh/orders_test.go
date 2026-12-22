@@ -103,6 +103,10 @@ func TestAnOldRegisterIsListedForCheckingAndNotChanged(t *testing.T) {
 		t.Error("the programme document does not mark the section, or leaves out the construction note")
 	}
 
+	if doc := reg.Program.Render(MustParseDate("2026-12-22")); strings.Count(doc, "CHECK IT AGAIN") != 2 {
+		t.Error("the programme document does not mark both the risk class and the section")
+	}
+
 	// Saving the shop's name, or a figure under the same citation, is not
 	// reading the new order.
 	e := reg.Establishment
@@ -124,6 +128,9 @@ func TestAnOldRegisterIsListedForCheckingAndNotChanged(t *testing.T) {
 	}
 	if left := reg.Outdated(); len(left) != 0 {
 		t.Errorf("still listed after checking: %v", left)
+	}
+	if doc := reg.Program.Render(MustParseDate("2026-12-22")); strings.Contains(doc, "CHECK IT AGAIN") {
+		t.Error("the programme document still asks for a check that was done")
 	}
 	window, _ = reg.Params.Find(KeyWAIRWindowDays)
 	if window.Value != 30 || !strings.HasPrefix(window.Source, "my printed copy, page 9; checked again") || window.Blocks() {
@@ -179,5 +186,46 @@ func TestAnAccidentKeepsTheWindowOfTheOrderInForceThatDay(t *testing.T) {
 	}
 	if a := WAIRDeadline(firstNew, asOf, fresh.Params); a.Draft() {
 		t.Errorf("a new figure on a new accident is DRAFT: %s", a.Says)
+	}
+}
+
+func TestADeadlineNamesTheOrderItWasReadFrom(t *testing.T) {
+	reg := oldRegister(t)
+	asOf := MustParseDate("2026-12-22")
+	for _, key := range []string{KeyWAIRWindowDays, KeyWAIRCountFrom} {
+		if err := reg.CheckAgain(CheckFigure, key, asOf); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for day, want := range map[string]string{"2025-05-15": "your own copy of DO 198-18", "2025-05-16": "your own copy of DO 252-25"} {
+		if a := WAIRDeadline(Accident{Ref: "A1", OccurredOn: MustParseDate(day)}, asOf, reg.Params); !strings.Contains(a.Says, want) {
+			t.Errorf("accident on %s does not say %q: %s", day, want, a.Says)
+		}
+	}
+}
+
+func TestAnAccidentSaysTheWrittenReportIsNotTheFirstDeadline(t *testing.T) {
+	asOf, late := MustParseDate("2026-12-22"), "wants DOLE told of an accident within hours"
+	for _, params := range []Params{NewParams(), oldRegister(t).Params} {
+		for _, c := range []struct {
+			category, on, reported string
+			want                   bool
+		}{
+			{"fatality", "2026-12-20", "", true},
+			{"injury", "2025-05-16", "", true},
+			{"injury", "2025-05-15", "", false},
+			{"fatality", "2026-12-20", "2026-12-21", false},
+			{"near miss", "2026-12-20", "", false},
+			{"illness", "2026-12-20", "", false},
+		} {
+			reported, err := ParseDate(c.reported)
+			if err != nil {
+				t.Fatal(err)
+			}
+			a := WAIRDeadline(Accident{Ref: "A1", Category: c.category, OccurredOn: MustParseDate(c.on), ReportedOn: reported}, asOf, params)
+			if got := strings.Contains(a.Says, late); got != c.want {
+				t.Errorf("%s on %s, reported %q: warned %t, want %t: %s", c.category, c.on, c.reported, got, c.want, a.Says)
+			}
+		}
 	}
 }

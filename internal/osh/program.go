@@ -43,7 +43,11 @@ const TemplateBanner = "THIS IS NOT A DOLE-PRESCRIBED FORM.\n" +
 	"Before you rely on this document, at an inspection or anywhere else: open your own copy of\n" +
 	"RA 11058 and DO 252-25, read what the programme is required to contain, add every section\n" +
 	"this outline is missing, and mark each section SOURCED against the provision you read it in.\n" +
-	"A section still marked UNVERIFIED has been checked against nothing."
+	"A section still marked UNVERIFIED has been checked against nothing.\n" +
+	"\n" +
+	"DO 252-25 has programme templates of its own: Annex A for a micro establishment, Annex B\n" +
+	"for a small, medium or large one. Your programme has to follow that template and be\n" +
+	"submitted to DOLE, with a copy kept at the workplace. Use this document to prepare it."
 
 // Section is one part of the template.
 type Section struct {
@@ -176,6 +180,8 @@ type Program struct {
 	RiskSource    string    `json:"riskSource"`
 	ReviewedOn    Date      `json:"reviewedOn"`
 	Sections      []Section `json:"sections"`
+	// riskWrongOrder is set by Register.Normalise, like the four fields above.
+	riskWrongOrder bool
 }
 
 // MaxSections caps the template.
@@ -310,6 +316,9 @@ func (p Program) Render(asOf Date) string {
 	line("Person answerable:    " + blank(p.Responsible, "the name and position of the person answerable for this programme"))
 	line("Risk classification:  " + blank(p.RiskClass, "low, medium or high, as you classified it from your own copy of the standard"))
 	line("  classified from:    " + blank(p.RiskSource, "where you read the classification — this tool does not classify you"))
+	if p.riskWrongOrder {
+		line("  *** " + strings.ToUpper(wrongOrderSays(OrderFormer)) + ". ***")
+	}
 	line("Programme reviewed:   " + blank(p.ReviewedOn.Long(), "the date this programme was last reviewed"))
 	line("Template rendered:    " + asOf.Long() + " by the DOLE OSH Compliance Pack, an Open MSME tool")
 	out.WriteByte('\n')

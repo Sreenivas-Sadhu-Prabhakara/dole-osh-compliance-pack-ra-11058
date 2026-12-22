@@ -109,6 +109,7 @@ func (r *Register) Normalise() {
 	r.Program.Address = r.Establishment.Address
 	r.Program.RiskClass = r.Establishment.RiskClass
 	r.Program.RiskSource = r.Establishment.RiskSource
+	r.Program.riskWrongOrder = r.Establishment.WrongOrder()
 	sort.SliceStable(r.Workers, func(i, j int) bool { return r.Workers[i].Code < r.Workers[j].Code })
 }
 

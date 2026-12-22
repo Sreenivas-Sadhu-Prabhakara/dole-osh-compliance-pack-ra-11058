@@ -74,8 +74,10 @@
 
   function row(tbody, cells) {
     var tr = el("tr");
-    cells.forEach(function (cell) {
+    var heads = tbody.parentNode.tHead.rows[0].cells;
+    cells.forEach(function (cell, i) {
       var td = el("td");
+      td.dataset.label = heads[i].textContent;
       if (cell && cell.nodeType === 1) td.appendChild(cell);
       else if (cell && cell.says) { td.className = "says"; td.textContent = cell.says; }
       else td.textContent = cell === undefined || cell === null || cell === "" ? "—" : String(cell);

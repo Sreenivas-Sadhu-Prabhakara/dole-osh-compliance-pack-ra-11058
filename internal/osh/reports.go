@@ -98,6 +98,7 @@ func WAIRDeadline(accident Accident, asOf Date, params Params) Alert {
 		if !accident.ReportedOn.Zero() {
 			alert.Says += fmt.Sprintf(" A report was filed on %s; whether that was in time cannot be checked against an unrecorded window.", accident.ReportedOn)
 		}
+		alert.Says += tellDOLE(accident)
 		return alert
 	}
 
@@ -135,7 +136,20 @@ func WAIRDeadline(accident Accident, asOf Date, params Params) Alert {
 		alert.Days = DaysBetween(asOf, alert.Due)
 		alert.Says = fmt.Sprintf("Accident %s on %s: no report recorded as filed; due %s, %s left — %s.", accident.Ref, accident.OccurredOn, alert.Due, Days(alert.Days), counted)
 	}
+	alert.Says += tellDOLE(accident)
 	return alert
+}
+
+// tellDOLE is the warning that the written report is not the first deadline. A
+// death with four weeks left against it reads as if there were time.
+//
+// DO 252-25, section 14(b)(6) and Annex B, item 9 (24 hours).
+func tellDOLE(accident Accident) string {
+	if !accident.ReportedOn.Zero() || OrderOn(accident.OccurredOn) != OrderCurrent ||
+		accident.Category == "illness" || accident.Category == "near miss" {
+		return ""
+	}
+	return " That is the written report only. " + string(OrderCurrent) + " also wants DOLE told of an accident within hours, and this tool does not track that."
 }
 
 func plural(n int) string {
@@ -146,7 +160,7 @@ func plural(n int) string {
 }
 
 func confirmWord(figures ...Param) string {
-	says := "confirmed against your own copy of the standard"
+	says := fmt.Sprintf("confirmed against your own copy of %s", figures[0].Order)
 	for _, figure := range figures {
 		if !figure.Confirmed {
 			return "NOT CONFIRMED against the standard, so this deadline is DRAFT"
@@ -170,7 +184,7 @@ func AnnualReportAlert(year int, filedOn Date, asOf Date, params Params) Alert {
 	dayParam, _ := params.Find(KeyAnnualReportDay)
 
 	alert := Alert{
-		What:  fmt.Sprintf("Annual medical and exposure report for %d", year),
+		What:  fmt.Sprintf("Annual medical and exposure reports for %d", year),
 		Ref:   fmt.Sprintf("annual-%d", year),
 		Basis: params.BasisFor(KeyAnnualReportMonth, KeyAnnualReportDay, KeyAlertLeadDays),
 	}

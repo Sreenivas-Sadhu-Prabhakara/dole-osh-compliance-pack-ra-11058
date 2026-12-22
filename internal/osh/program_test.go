@@ -40,6 +40,9 @@ func TestTheBannerSaysItIsNotAPrescribedForm(t *testing.T) {
 	if !strings.Contains(TemplateBanner, "NOT the list of required") {
 		t.Error("the banner must say the headings are not the standard's own list")
 	}
+	if !strings.Contains(TemplateBanner, "Annex A for a micro") || !strings.Contains(TemplateBanner, "submitted to DOLE") {
+		t.Error("the banner does not send the shop to DOLE's own template")
+	}
 	if !strings.Contains(TemplateBanner, "will not guess at it") {
 		t.Error("the banner must say the tool does not hold that list")
 	}

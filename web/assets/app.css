@@ -135,3 +135,14 @@ pre.banner { white-space: pre-wrap; font-family: var(--mono); font-size: .76rem;
 
 .foot { margin: 36px 0 20px; font-size: .84rem; color: var(--ink-3); line-height: 1.6; }
 .foot p { margin: 0 0 10px; max-width: 86ch; }
+
+@media screen and (max-width: 760px) {
+  /* The due date and the reason were off the side of a phone: one labelled line
+     per column instead. */
+  table.breakdown:not(.editable) thead { display: none; }
+  table.breakdown:not(.editable), table.breakdown:not(.editable) tbody, table.breakdown:not(.editable) tr { display: block; }
+  table.breakdown:not(.editable) tr { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  table.breakdown:not(.editable) tr.gap { background: color-mix(in srgb, var(--warn) 7%, transparent); }
+  table.breakdown:not(.editable) td { display: block; padding: 3px 8px; border: none; background: none; max-width: none; text-align: left; overflow-wrap: anywhere; }
+  table.breakdown:not(.editable) td[data-label]:not([data-label=""])::before { content: attr(data-label) ": "; color: var(--ink-3); }
+}
