@@ -65,7 +65,7 @@
 
     <h3>It keeps the hazard register honestly, which mostly means refusing to look tidy</h3>
     <p>An empty hazard register is the single most dangerous screen a tool like this could draw, because the obvious way to draw it — a green panel reading <em>no risks</em> — is a lie in the shape of a reassurance. Here it reads:</p>
-    <pre>NO RISK ASSESSMENT RECORDED
+    <pre tabindex="0">NO RISK ASSESSMENT RECORDED
 
 The hazard and risk register is empty. This tool holds no assessment for this
 workplace. THAT IS NOT A FINDING THAT THERE ARE NO RISKS — it is the absence of
@@ -79,7 +79,7 @@ an assessment.</pre>
 
     <h3>It works out the deadlines, and is loud about the ones it cannot</h3>
     <p>The Work Accident/Illness Report deadline comes from two parameters, both yours: how many days the window runs for, and whether it counts from the day the accident happened or from the end of the month it happened in. A window of the same length gives a different deadline under the two, which is exactly why the tool asks instead of assuming. With either figure missing:</p>
-    <pre>Accident INC-2026-01 on 2026-02-10: THE FILING DEADLINE CANNOT BE WORKED OUT,
+    <pre tabindex="0">Accident INC-2026-01 on 2026-02-10: THE FILING DEADLINE CANNOT BE WORKED OUT,
 because Window to file a Work Accident/Illness Report (WAIR) is not recorded in
 this tool. This is not a finding that no report is due.</pre>
     <p>Every alert names the parameter its deadline came from and whether that parameter has been confirmed — <em>"30 days from 2026-02-10 (the day the accident or illness happened), which you recorded as confirmed against your own copy of the standard"</em>, or the same sentence ending <em>"NOT CONFIRMED against the standard, so this deadline is DRAFT"</em>. Rows the tool cannot answer sort to the <strong>top</strong> of the board, ahead of the overdue ones, because an unanswerable row is the state an operator is most likely to read as fine.</p>
@@ -101,7 +101,7 @@ this tool. This is not a finding that no report is due.</pre>
 
     <p>Every rendered copy opens with this, before anything else, so a printed document cannot be mistaken for a form on its way to an inspection:</p>
 
-    <pre>THIS IS NOT A DOLE-PRESCRIBED FORM.
+    <pre tabindex="0">THIS IS NOT A DOLE-PRESCRIBED FORM.
 This is a working template belonging to this tool. The section headings below are this
 tool's own outline for a safety and health programme. They are NOT the list of required
 contents from Republic Act No. 11058 … or DOLE Department Order No. 198, Series of 2018,
@@ -149,7 +149,7 @@ A section still marked UNVERIFIED has been checked against nothing.</pre>
 
     <h2>Install &amp; run</h2>
     <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
-    <pre># build it once, then run the binary anywhere
+    <pre tabindex="0"># build it once, then run the binary anywhere
 go build -o dole-osh-compliance-pack-ra-11058 .
 ./dole-osh-compliance-pack-ra-11058
 
@@ -188,7 +188,7 @@ go test ./...</pre>
 
     <h2>A related compliance tool</h2>
     <p>A sibling Open MSME tool covers the same shape of problem in a different country under a different Act — committee composition, statutory clocks and records an employer has to be able to produce:</p>
-    <pre>PoSH Act Compliance Box — the Internal Committee of a small Indian employer
+    <pre tabindex="0">PoSH Act Compliance Box — the Internal Committee of a small Indian employer
 under the Sexual Harassment of Women at Workplace (Prevention, Prohibition and
 Redressal) Act, 2013
   https://sreenivas-sadhu-prabhakara.github.io/posh-act-compliance-box/</pre>

@@ -86,7 +86,7 @@
   <section class="card panel" id="panel-required" hidden>
     <h2>What is required of this shop</h2>
     <div id="req-headline"></div>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown" id="req-table">
         <thead><tr><th>What</th><th class="num">Required</th><th class="num">On register</th><th class="num">Short</th><th>Says</th></tr></thead>
         <tbody></tbody>
@@ -124,7 +124,7 @@
     <h2>Workers</h2>
     <p class="note">Every threshold in the standards is counted from the worker count, so this register is the input to everything else. The <strong>worker code</strong> is your own payroll or worker number, and it is the only identifier that appears in an export, a filename or a printed report. Names stay in this tool, on this machine.</p>
     <div id="head-says"></div>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown" id="people-table">
         <thead><tr><th>Code</th><th>Name</th><th>Role</th><th>Area</th><th>Started</th><th>Left</th><th>Roles held</th><th>Last medical</th><th></th></tr></thead>
         <tbody></tbody>
@@ -168,7 +168,7 @@
   <section class="card panel" id="panel-training" hidden>
     <h2>Training, worker by required tier</h2>
     <div id="training-headline"></div>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown" id="training-table">
         <thead><tr><th>State</th><th>Worker</th><th>Tier</th><th>Certificate</th><th>Hours</th><th>Says</th></tr></thead>
         <tbody></tbody>
@@ -177,7 +177,7 @@
     <p class="empty" id="training-empty" hidden></p>
 
     <h3 class="sub">Certificates on the register</h3>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown" id="certs-table">
         <thead><tr><th>State</th><th>Worker</th><th>Tier</th><th>Reference</th><th>Issued</th><th>Expires</th><th>Says</th><th></th></tr></thead>
         <tbody></tbody>
@@ -213,7 +213,7 @@
   <section class="card panel" id="panel-hazards" hidden>
     <h2>Hazard and risk register</h2>
     <div id="hazard-headline"></div>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown" id="hazard-table">
         <thead><tr><th>State</th><th>Ref</th><th>Area</th><th>Hazard</th><th class="num">Score</th><th>Review</th><th>Says</th><th></th></tr></thead>
         <tbody></tbody>
@@ -223,7 +223,7 @@
 
     <h3 class="sub">Areas recorded as assessed with nothing found</h3>
     <p class="hint">This is the only way a "nothing found" appears anywhere in this tool, and it is a claim somebody made on a date — not the absence of a hazard row.</p>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown" id="clear-table">
         <thead><tr><th>Area</th><th>Assessed</th><th>By</th><th>How</th></tr></thead>
         <tbody></tbody>
@@ -273,7 +273,7 @@
     <p class="note appendonly"><strong>This ledger is append-only.</strong> There is no edit path and no delete path. A correction is a new entry that names the one it supersedes and says why, and both stay in the ledger forever. The <em>recorded</em> time comes from this machine's clock when the entry was written; the <em>event</em> date is what you say happened and is a separate, labelled field.</p>
 
     <h3 class="sub">Accidents and illnesses that stand</h3>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown" id="accidents-table">
         <thead><tr><th>Ref</th><th>Occurred</th><th>Worker</th><th>Area</th><th>Category</th><th class="num">Days lost</th><th>Reported</th></tr></thead>
         <tbody></tbody>
@@ -282,7 +282,7 @@
     <p class="empty" id="accidents-empty" hidden>No accident or illness recorded. That is an empty register, not a workplace with no accidents.</p>
 
     <h3 class="sub">Committee meetings that stand</h3>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown" id="meetings-table">
         <thead><tr><th>Ref</th><th>Held</th><th>Present</th><th>Minutes</th><th>Agenda</th></tr></thead>
         <tbody></tbody>
@@ -291,7 +291,7 @@
     <p class="empty" id="meetings-empty" hidden>No committee meeting recorded. That is an empty register, not a period in which no meeting was required.</p>
 
     <h3 class="sub">The ledger itself, every entry including corrections</h3>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown" id="entries-table">
         <thead><tr><th class="num">#</th><th>Kind</th><th>Recorded at</th><th>Event date</th><th>Ref</th><th>State</th><th>Reason for the correction</th></tr></thead>
         <tbody></tbody>
@@ -363,7 +363,7 @@
     <h2>Everything with a date against it</h2>
     <div id="alerts-headline"></div>
     <div class="counts" id="alerts-counts"></div>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown" id="alerts-table">
         <thead><tr><th>Level</th><th>What</th><th>Ref</th><th>From</th><th>Due</th><th class="num">Days</th><th>Says</th></tr></thead>
         <tbody></tbody>
@@ -379,7 +379,7 @@
         <div class="field"><label>&nbsp;</label><button class="btn primary" type="submit">Record the filing</button></div>
       </div>
     </form>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown" id="annual-table">
         <thead><tr><th>Year</th><th>Filed on</th></tr></thead>
         <tbody></tbody>
@@ -391,7 +391,7 @@
   <!-- ───────── OSH programme ───────── -->
   <section class="card panel" id="panel-programme" hidden>
     <h2>OSH programme — working template</h2>
-    <pre class="banner" id="programme-banner"></pre>
+    <pre tabindex="0" class="banner" id="programme-banner"></pre>
     <div id="programme-status"></div>
     <div class="btnrow">
       <a class="btn primary" href="/api/programme.txt" download>Download the template as text</a>
@@ -432,7 +432,7 @@
 
     <h3 class="sub">The requirement table</h3>
     <p class="hint">One row per worker-count range per risk classification. Ranges at the same classification must not overlap. An upper limit of 0 means no upper limit. This table ships empty, and while it is empty this tool will tell you it cannot say what is required of you — which is not the same as nothing being required.</p>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown editable" id="table-editor">
         <thead><tr><th>From</th><th>To</th><th>Risk class</th><th>Safety officers</th><th>First-aiders</th><th>Committee</th><th>Training tier(s)</th><th>Note</th><th></th></tr></thead>
         <tbody></tbody>
